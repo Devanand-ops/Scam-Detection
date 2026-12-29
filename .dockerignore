@@ -12,5 +12,4 @@ backups/
 data/raw/
 data/processed/
 data/evaluation/
-data/chroma_db/
 *.log

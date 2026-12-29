@@ -21,6 +21,7 @@ RUN pip install --upgrade pip && \
 
 COPY src ./src
 COPY data/knowledge_base ./data/knowledge_base
+COPY data/chroma_db ./data/chroma_db
 COPY pyproject.toml ./pyproject.toml
 
 RUN mkdir -p /app/data/chroma_db /app/.cache/huggingface
