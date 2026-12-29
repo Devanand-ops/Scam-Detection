@@ -1,0 +1,26 @@
+id,input_type,content,sender,subject,label,category
+email_001,email,"Congratulations on passing screening. Pay Rs 4,500 training deposit today to issue your offer letter.",hr-onboarding@example.com,Urgent Joining Fee Required,1,job_fraud
+email_002,email,"Your email won $75,000 in our annual raffle. Wire a Rs 2,500 clearance fee to unlock funds.",claims-desk@example.com,Unclaimed Prize Notification,1,lottery_fraud
+email_003,email,Your corporate inbox will be deleted in 3 hours. Reply immediately with your username and password.,security-alert@example.com,Mailbox Suspension Notice,1,credential_phishing
+email_004,email,"A courier package addressed to you is seized. Transfer Rs 3,200 customs charge immediately.",customs-express@example.com,Held Shipment Clearance,1,courier_fraud
+email_005,email,"Deposit Rs 25,000 into our trading pool today for guaranteed risk-free double returns next week.",wealth-partners@example.com,Guaranteed 300% Monthly Returns,1,investment_fraud
+email_006,email,Your savings account is restricted. Submit your debit card CVV and OTP immediately to unblock.,kyc-desk@example.com,Mandatory KYC Freeze Warning,1,kyc_phishing
+email_007,email,"You are eligible for a Rs 18,400 refund. Pay a Rs 499 verification fee and share your bank PIN.",tax-refund@example.com,Pending Income Tax Refund,1,refund_scam
+email_008,email,"Install TeamViewer and share your screen immediately so our agent can cancel a Rs 40,000 debit.",remote-help@example.com,Unauthorized Transaction Alert,1,remote_access_fraud
+email_009,email,"Claim 5,000 bonus tokens by sending a Rs 2,000 refundable verification deposit first.",crypto-airdrop@example.com,Exclusive Token Reward,1,crypto_advance_fee
+email_010,email,"Legal arrest warrant will be issued today unless you transfer Rs 15,000 settlement immediately.",billing-urgent@example.com,Overdue Invoice Legal Action,1,extortion_scam
+email_011,email,Enter your corporate password and OTP in our external portal within 1 hour to keep your bonus.,payroll-update@example.com,HR Policy Bonus Claim,1,credential_phishing
+email_012,email,"You won an unsolicited international grant. Pay Rs 3,000 processing fee to release your cheque.",grant-award@example.com,Selected for Research Grant,1,advance_fee_fraud
+email_013,email,Please finalize your elective course selection on the student portal before Friday at 5 PM.,registrar@university.example,Semester Registration Deadline,0,education
+email_014,email,Attached are the sprint velocity metrics and agenda items for Tuesday morning standup.,engineering@company.example,Weekly Sprint Planning Notes,0,work
+email_015,email,Your video interview is scheduled for Wednesday at 2 PM. No registration or payment is required.,careers@company.example,Technical Interview Confirmation,0,recruitment
+email_016,email,Two borrowed textbooks are due next Monday. Renew them anytime using your library card.,circulation@library.example,Due Date Courtesy Notice,0,reminder
+email_017,email,Thank you for registering for the cybersecurity workshop. Calendar details are included below.,events@techconf.example,Free Webinar Seat Confirmed,0,event
+email_018,email,Your project remained within the free tier quota this month. No action or payment is needed.,noreply@cloudhost.example,Monthly Usage Summary,0,billing_info
+email_019,email,Good progress on the architecture diagram. Let us discuss the evaluation section on Thursday.,advisor@college.example,Capstone Review Feedback,0,education
+email_020,email,"Reminder: Never share your OTP, password, or UPI PIN with anyone claiming to be bank staff.",security@bank.example,Quarterly Fraud Awareness Bulletin,0,security_awareness
+email_021,email,Your paperback order #7741 has shipped and is expected to arrive within three business days.,orders@bookstore.example,Order Dispatched,0,shipping_update
+email_022,email,Building B backup generators will be tested this Saturday between 7 AM and 9 AM.,facilities@office.example,Scheduled Power Maintenance,0,operations
+email_023,email,We have received your paper submission and assigned tracking reference MS-2041 for peer review.,support@journal.example,Manuscript Receipt,0,academic
+email_024,email,Join fellow graduates next month for the department open house and networking lunch.,alumni@university.example,Annual Homecoming Invitation,0,event
+email_025,email,Follow the internal IT wiki steps to refresh your VPN profile; IT will never ask for your password.,it-helpdesk@company.example,VPN Certificate Renewal Guide,0,it_notice

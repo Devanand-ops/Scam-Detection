@@ -1,0 +1,51 @@
+# OTP SCAM INFORMATION
+
+## 1. Introduction
+OTP scams involve fraudsters attempting to obtain One-Time Passwords sent to victims through SMS, email or authentication applications. These passwords may be used to authorize transactions, access accounts or reset passwords.
+
+## 2. Common OTP Scam Types
+
+### Bank OTP Fraud
+Scammers pretend to represent banks and request OTPs under the pretext of verifying accounts.
+
+### Fake Customer Support
+Fraudsters claim to be customer support agents and ask users to share OTPs to resolve account problems.
+
+### Account Recovery Fraud
+Scammers impersonate legitimate services and request OTPs to gain unauthorized access to accounts.
+
+### Fake KYC Verification
+Fraudsters claim that KYC verification is incomplete and request OTPs to update account information.
+
+## 3. Common Warning Signs
+1. Requests to share OTPs with another person.
+2. Unexpected OTP messages.
+3. Threats of account suspension.
+4. Requests to disclose authentication codes over phone calls.
+5. Messages claiming that OTP verification is urgently required through an unknown link.
+6. Unexpected password-reset notifications.
+
+## 4. Example Scam Messages
+
+Example 1:
+Your bank account will be blocked. Share your OTP immediately to complete verification.
+
+Example 2:
+Our customer support team requires your OTP to activate your account.
+
+Example 3:
+Your account recovery request is pending. Provide the verification code to continue.
+
+## 5. Safety Recommendations
+1. Never share OTPs with anyone.
+2. Do not disclose authentication codes over phone calls.
+3. Verify unexpected OTP messages.
+4. Change passwords if unauthorized access is suspected.
+5. Enable additional account security.
+6. Contact the official service provider if suspicious activity occurs.
+
+## 6. Category
+OTP FRAUD
+
+## 7. Keywords
+OTP, verification code, authentication, account recovery, password reset, bank verification, account activation, login code.

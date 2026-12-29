@@ -1,0 +1,2 @@
+id,url,actual,prediction,classification,risk_level,risk_score,error,http_status,response_time,evaluation_status,module,content,analysis_complete,backend_status,conflict_detected,explanation,sender,subject,retrieved_sources,token_usage,error_type,possible_cause
+email_006,,0,1,POTENTIAL_SCAM,HIGH,75.0,,200,1.569,INCORRECT,email,Please submit your assignment before Friday.,True,SUCCESS,False,The detection engine identified strong warning signs.,faculty@example.com,Assignment Submission,,,FALSE_POSITIVE,CONTEXT_OR_RISK_SCORING_REVIEW

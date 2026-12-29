@@ -1,0 +1,531 @@
+{
+    "evaluation_method": "Source-level relevance proxy",
+    "summary": {
+        "total_queries": 12,
+        "indexed_chunks": 38,
+        "top_k": 3,
+        "mean_precision_at_3": 94.45,
+        "mean_source_recall_at_3": 100.0,
+        "mean_reciprocal_rank": 1.0,
+        "hit_rate_at_3": 100,
+        "average_retrieval_time": 0.1135
+    },
+    "query_results": [
+        {
+            "id": 1,
+            "query": "My bank account will be blocked unless I update my KYC.",
+            "expected_source": "kyc_scams.txt",
+            "retrieved_sources": [
+                "kyc_scams.txt",
+                "kyc_scams.txt",
+                "otp_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "precision_at_3": 0.6667,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0899,
+            "retrieved_documents": [
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.3341,
+                    "rerank_score": 0.7271,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.6659
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.4086,
+                    "rerank_score": 0.605,
+                    "keyword_score": 0.9016,
+                    "semantic_score": 0.5914
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.5562,
+                    "rerank_score": 0.4239,
+                    "keyword_score": 0.5621,
+                    "semantic_score": 0.4438
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "query": "Someone sent a link asking me to verify my banking identity.",
+            "expected_source": "kyc_scams.txt",
+            "retrieved_sources": [
+                "kyc_scams.txt",
+                "kyc_scams.txt",
+                "otp_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 2,
+            "precision_at_3": 0.6667,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.1292,
+            "retrieved_documents": [
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.538,
+                    "rerank_score": 0.5377,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.462
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.5025,
+                    "rerank_score": 0.4789,
+                    "keyword_score": 0.7099,
+                    "semantic_score": 0.4975
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.5236,
+                    "rerank_score": 0.4295,
+                    "keyword_score": 0.5611,
+                    "semantic_score": 0.4764
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "query": "Enter your UPI PIN to receive cashback.",
+            "expected_source": "upi_scams.txt",
+            "retrieved_sources": [
+                "upi_scams.txt",
+                "upi_scams.txt",
+                "upi_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.1022,
+            "retrieved_documents": [
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.3596,
+                    "rerank_score": 0.7372,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.6404
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.4897,
+                    "rerank_score": 0.6552,
+                    "keyword_score": 0.9293,
+                    "semantic_score": 0.5103
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.3424,
+                    "rerank_score": 0.5918,
+                    "keyword_score": 0.6997,
+                    "semantic_score": 0.6576
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "query": "Scan this QR code to receive money in your bank account.",
+            "expected_source": "upi_scams.txt",
+            "retrieved_sources": [
+                "upi_scams.txt",
+                "upi_scams.txt",
+                "upi_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0335,
+            "retrieved_documents": [
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.3648,
+                    "rerank_score": 0.6972,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.6352
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.3062,
+                    "rerank_score": 0.6663,
+                    "keyword_score": 0.8689,
+                    "semantic_score": 0.6938
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.4739,
+                    "rerank_score": 0.5847,
+                    "keyword_score": 0.8694,
+                    "semantic_score": 0.5261
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "query": "A caller asked me to share my one-time password.",
+            "expected_source": "otp_scams.txt",
+            "retrieved_sources": [
+                "otp_scams.txt",
+                "otp_scams.txt",
+                "otp_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0849,
+            "retrieved_documents": [
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.6118,
+                    "rerank_score": 0.5317,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.3882
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.7097,
+                    "rerank_score": 0.3456,
+                    "keyword_score": 0.5869,
+                    "semantic_score": 0.2903
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.7345,
+                    "rerank_score": 0.342,
+                    "keyword_score": 0.6194,
+                    "semantic_score": 0.2655
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "query": "Share your verification code to unlock your account.",
+            "expected_source": "otp_scams.txt",
+            "retrieved_sources": [
+                "otp_scams.txt",
+                "otp_scams.txt",
+                "otp_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.1089,
+            "retrieved_documents": [
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.5377,
+                    "rerank_score": 0.5743,
+                    "keyword_score": 0.9959,
+                    "semantic_score": 0.4623
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.5728,
+                    "rerank_score": 0.5583,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.4272
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.5041,
+                    "rerank_score": 0.5241,
+                    "keyword_score": 0.7422,
+                    "semantic_score": 0.4959
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "query": "Pay a registration fee to receive your job offer.",
+            "expected_source": "job_scams.txt",
+            "retrieved_sources": [
+                "job_scams.txt",
+                "job_scams.txt",
+                "job_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.1378,
+            "retrieved_documents": [
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.4844,
+                    "rerank_score": 0.6113,
+                    "keyword_score": 0.838,
+                    "semantic_score": 0.5156
+                },
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.6513,
+                    "rerank_score": 0.5425,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.3487
+                },
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.5928,
+                    "rerank_score": 0.4014,
+                    "keyword_score": 0.4681,
+                    "semantic_score": 0.4072
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "query": "A recruiter is demanding money before issuing an appointment letter.",
+            "expected_source": "job_scams.txt",
+            "retrieved_sources": [
+                "job_scams.txt",
+                "job_scams.txt",
+                "job_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.1527,
+            "retrieved_documents": [
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.7148,
+                    "rerank_score": 0.4515,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.2852
+                },
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.597,
+                    "rerank_score": 0.438,
+                    "keyword_score": 0.7297,
+                    "semantic_score": 0.403
+                },
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.5791,
+                    "rerank_score": 0.4298,
+                    "keyword_score": 0.6652,
+                    "semantic_score": 0.4209
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "query": "Pay a delivery fee to release your parcel.",
+            "expected_source": "courier_scams.txt",
+            "retrieved_sources": [
+                "courier_scams.txt",
+                "courier_scams.txt",
+                "courier_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.1139,
+            "retrieved_documents": [
+                {
+                    "source": "courier_scams.txt",
+                    "category": "courier_scams",
+                    "distance": 0.4695,
+                    "rerank_score": 0.6201,
+                    "keyword_score": 0.9009,
+                    "semantic_score": 0.5305
+                },
+                {
+                    "source": "courier_scams.txt",
+                    "category": "courier_scams",
+                    "distance": 0.6985,
+                    "rerank_score": 0.497,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.3015
+                },
+                {
+                    "source": "courier_scams.txt",
+                    "category": "courier_scams",
+                    "distance": 0.4997,
+                    "rerank_score": 0.4695,
+                    "keyword_score": 0.5263,
+                    "semantic_score": 0.5003
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "query": "A caller claims my package contains illegal items and demands payment.",
+            "expected_source": "courier_scams.txt",
+            "retrieved_sources": [
+                "courier_scams.txt",
+                "courier_scams.txt",
+                "courier_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.1013,
+            "retrieved_documents": [
+                {
+                    "source": "courier_scams.txt",
+                    "category": "courier_scams",
+                    "distance": 0.5101,
+                    "rerank_score": 0.5942,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.4899
+                },
+                {
+                    "source": "courier_scams.txt",
+                    "category": "courier_scams",
+                    "distance": 0.446,
+                    "rerank_score": 0.4591,
+                    "keyword_score": 0.5296,
+                    "semantic_score": 0.554
+                },
+                {
+                    "source": "courier_scams.txt",
+                    "category": "courier_scams",
+                    "distance": 0.4917,
+                    "rerank_score": 0.4528,
+                    "keyword_score": 0.5906,
+                    "semantic_score": 0.5083
+                }
+            ]
+        },
+        {
+            "id": 11,
+            "query": "You have won a lottery. Pay a processing fee to claim it.",
+            "expected_source": "lottery_scams.txt",
+            "retrieved_sources": [
+                "lottery_scams.txt",
+                "lottery_scams.txt",
+                "lottery_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.1402,
+            "retrieved_documents": [
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.4021,
+                    "rerank_score": 0.724,
+                    "keyword_score": 1.0,
+                    "semantic_score": 0.5979
+                },
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.5199,
+                    "rerank_score": 0.5555,
+                    "keyword_score": 0.8055,
+                    "semantic_score": 0.4801
+                },
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.4417,
+                    "rerank_score": 0.5399,
+                    "keyword_score": 0.715,
+                    "semantic_score": 0.5583
+                }
+            ]
+        },
+        {
+            "id": 12,
+            "query": "An unknown person says I won a prize and asks for advance payment.",
+            "expected_source": "lottery_scams.txt",
+            "retrieved_sources": [
+                "lottery_scams.txt",
+                "lottery_scams.txt",
+                "lottery_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 3,
+            "precision_at_3": 1.0,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.167,
+            "retrieved_documents": [
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.4408,
+                    "rerank_score": 0.5631,
+                    "keyword_score": 0.916,
+                    "semantic_score": 0.5592
+                },
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.4864,
+                    "rerank_score": 0.5396,
+                    "keyword_score": 0.9115,
+                    "semantic_score": 0.5136
+                },
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.4477,
+                    "rerank_score": 0.5311,
+                    "keyword_score": 0.807,
+                    "semantic_score": 0.5523
+                }
+            ]
+        }
+    ]
+}

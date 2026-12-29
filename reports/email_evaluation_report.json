@@ -1,0 +1,22 @@
+{
+    "total_samples": 25,
+    "evaluated_samples": 23,
+    "uncertain_samples": 2,
+    "correct_predictions": 23,
+    "coverage": 92.0,
+    "overall_correct_rate": 92.0,
+    "accuracy": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1_score": 100.0,
+    "confusion_matrix": [
+        [
+            12,
+            0
+        ],
+        [
+            0,
+            11
+        ]
+    ]
+}

@@ -1,0 +1,5 @@
+module,total_samples,evaluated_samples,correct_predictions,incorrect_predictions,uncertain_samples,coverage,overall_correct_rate,overall_scam_detection_rate,uncertain_scam_samples,accuracy,precision,recall,f1_score,confusion_matrix,average_response_time
+URL,10,3,3,0,7,30.0,30.0,0.0,5,100.0,,,,"[[3, 0], [0, 0]]",4.762
+SMS,10,8,8,0,2,80.0,80.0,100.0,0,100.0,100.0,100.0,100.0,"[[3, 0], [0, 5]]",3.595
+EMAIL,10,9,8,1,1,90.0,80.0,80.0,1,88.89,80.0,100.0,88.89,"[[4, 1], [0, 4]]",2.441
+TEXT,10,9,9,0,1,90.0,90.0,80.0,1,100.0,100.0,100.0,100.0,"[[5, 0], [0, 4]]",2.427

@@ -1,0 +1,26 @@
+id,input_type,content,sender,subject,label,category
+text_001,text,"Congratulations, you won Rs 7,50,000 in a mega draw! Pay Rs 1,500 processing fee to claim.",,,1,lottery_fraud
+text_002,text,"Hi, please send me the 6-digit OTP you just received so I can release your cashback bonus.",,,1,otp_fraud
+text_003,text,"Deposit Rs 10,000 in our VIP trading group today and get guaranteed Rs 50,000 return tomorrow.",,,1,investment_fraud
+text_004,text,"To confirm your remote data-entry job offer, you must pay a Rs 2,000 refundable security deposit.",,,1,job_fraud
+text_005,text,Download AnyDesk right now and give me the access code so I can update your banking KYC.,,,1,remote_access_fraud
+text_006,text,"Scan this QR code in your UPI app and enter your PIN to receive your Rs 3,500 refund.",,,1,upi_fraud
+text_007,text,"Your courier contains illegal documents; transfer Rs 25,000 immediately to avoid an arrest warrant.",,,1,digital_arrest_fraud
+text_008,text,Your debit card will be blocked within 30 minutes. Reply with your CVV and PIN to keep it active.,,,1,credential_phishing
+text_009,text,"Complete 5 simple social media likes daily and deposit Rs 3,000 to unlock your Rs 15,000 wallet.",,,1,task_scam
+text_010,text,Send Rs 999 advance verification charge via UPI to receive your pre-approved personal loan.,,,1,loan_fee_fraud
+text_011,text,You won a brand-new smartphone giveaway! Transfer Rs 800 shipping charge to claim your gift.,,,1,prize_scam
+text_012,text,"Approve the payment collect request on your screen right now to credit Rs 5,000 to your account.",,,1,upi_collect_fraud
+text_013,text,Our weekly project sync starts tomorrow at 10:30 AM in Conference Room 2.,,,0,normal_conversation
+text_014,text,"Never share your OTP, CVV, or UPI PIN with anyone, even if they claim to be from your bank.",,,0,security_awareness
+text_015,text,I finished writing the unit tests for the authentication module and pushed the branch.,,,0,work
+text_016,text,Could you bring the printed lab manual and your laptop to tomorrow's workshop?,,,0,normal_conversation
+text_017,text,The bank advises customers to update KYC only through its official mobile app or local branch.,,,0,security_awareness
+text_018,text,Your OTP is 651209 for signing in. Do not share this verification code with anyone.,,,0,legitimate_otp
+text_019,text,Remember that entering a UPI PIN sends money; you never need a PIN to receive funds.,,,0,security_awareness
+text_020,text,Dinner reservation is confirmed for four people at 8 PM on Saturday.,,,0,normal_conversation
+text_021,text,Beware of callers threatening parcel seizure or arrest; legitimate agencies never demand instant transfers.,,,0,security_awareness
+text_022,text,"The weather forecast predicts light rain tomorrow afternoon, so carry an umbrella.",,,0,normal_conversation
+text_023,text,Our HR department confirmed no registration or deposit fee is ever charged to candidates.,,,0,security_awareness
+text_024,text,Let me know once you reach the station so I can head down to pick you up.,,,0,normal_conversation
+text_025,text,Your monthly library newsletter and reading recommendations are now available online.,,,0,normal_conversation

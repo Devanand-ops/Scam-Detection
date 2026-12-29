@@ -1,0 +1,26 @@
+[project]
+name = "scam-detector1"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "chromadb>=1.5.9",
+    "fastapi>=0.169.1",
+    "groq>=1.7.0",
+    "huggingface-hub>=2.8.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "psutil>=7.2.2",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.5",
+    "python-multipart>=0.0.37",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "sentence-transformers>=6.3.0",
+    "slowapi>=0.1.10",
+    "tldextract>=5.4.0",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+    "uvicorn>=0.58.0",
+]

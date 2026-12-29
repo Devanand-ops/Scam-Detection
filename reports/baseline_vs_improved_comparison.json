@@ -1,0 +1,273 @@
+{
+    "overall_comparison": [
+        {
+            "scope": "URL",
+            "metric": "accuracy",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "URL",
+            "metric": "precision",
+            "baseline": null,
+            "improved": 100.0,
+            "delta": null
+        },
+        {
+            "scope": "URL",
+            "metric": "recall",
+            "baseline": null,
+            "improved": 100.0,
+            "delta": null
+        },
+        {
+            "scope": "URL",
+            "metric": "f1_score",
+            "baseline": null,
+            "improved": 100.0,
+            "delta": null
+        },
+        {
+            "scope": "URL",
+            "metric": "coverage",
+            "baseline": 30.0,
+            "improved": 52.0,
+            "delta": 22.0
+        },
+        {
+            "scope": "URL",
+            "metric": "overall_correct_rate",
+            "baseline": 30.0,
+            "improved": 52.0,
+            "delta": 22.0
+        },
+        {
+            "scope": "URL",
+            "metric": "average_response_time",
+            "baseline": 4.762,
+            "improved": 7.729,
+            "delta": 2.967
+        },
+        {
+            "scope": "SMS",
+            "metric": "accuracy",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "SMS",
+            "metric": "precision",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "SMS",
+            "metric": "recall",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "SMS",
+            "metric": "f1_score",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "SMS",
+            "metric": "coverage",
+            "baseline": 80.0,
+            "improved": 88.0,
+            "delta": 8.0
+        },
+        {
+            "scope": "SMS",
+            "metric": "overall_correct_rate",
+            "baseline": 80.0,
+            "improved": 88.0,
+            "delta": 8.0
+        },
+        {
+            "scope": "SMS",
+            "metric": "average_response_time",
+            "baseline": 3.595,
+            "improved": 6.544,
+            "delta": 2.949
+        },
+        {
+            "scope": "EMAIL",
+            "metric": "accuracy",
+            "baseline": 88.89,
+            "improved": 100.0,
+            "delta": 11.11
+        },
+        {
+            "scope": "EMAIL",
+            "metric": "precision",
+            "baseline": 80.0,
+            "improved": 100.0,
+            "delta": 20.0
+        },
+        {
+            "scope": "EMAIL",
+            "metric": "recall",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "EMAIL",
+            "metric": "f1_score",
+            "baseline": 88.89,
+            "improved": 100.0,
+            "delta": 11.11
+        },
+        {
+            "scope": "EMAIL",
+            "metric": "coverage",
+            "baseline": 90.0,
+            "improved": 92.0,
+            "delta": 2.0
+        },
+        {
+            "scope": "EMAIL",
+            "metric": "overall_correct_rate",
+            "baseline": 80.0,
+            "improved": 92.0,
+            "delta": 12.0
+        },
+        {
+            "scope": "EMAIL",
+            "metric": "average_response_time",
+            "baseline": 2.441,
+            "improved": 7.377,
+            "delta": 4.936
+        },
+        {
+            "scope": "TEXT",
+            "metric": "accuracy",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "TEXT",
+            "metric": "precision",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "TEXT",
+            "metric": "recall",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "TEXT",
+            "metric": "f1_score",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "TEXT",
+            "metric": "coverage",
+            "baseline": 90.0,
+            "improved": 100.0,
+            "delta": 10.0
+        },
+        {
+            "scope": "TEXT",
+            "metric": "overall_correct_rate",
+            "baseline": 90.0,
+            "improved": 100.0,
+            "delta": 10.0
+        },
+        {
+            "scope": "TEXT",
+            "metric": "average_response_time",
+            "baseline": 2.427,
+            "improved": 4.409,
+            "delta": 1.982
+        },
+        {
+            "scope": "OVERALL",
+            "metric": "accuracy",
+            "baseline": 96.55,
+            "improved": 100.0,
+            "delta": 3.45
+        },
+        {
+            "scope": "OVERALL",
+            "metric": "precision",
+            "baseline": 92.86,
+            "improved": 100.0,
+            "delta": 7.14
+        },
+        {
+            "scope": "OVERALL",
+            "metric": "recall",
+            "baseline": 100.0,
+            "improved": 100.0,
+            "delta": 0.0
+        },
+        {
+            "scope": "OVERALL",
+            "metric": "f1_score",
+            "baseline": 96.3,
+            "improved": 100.0,
+            "delta": 3.7
+        },
+        {
+            "scope": "OVERALL",
+            "metric": "coverage",
+            "baseline": 72.5,
+            "improved": 83.0,
+            "delta": 10.5
+        },
+        {
+            "scope": "OVERALL",
+            "metric": "overall_correct_rate",
+            "baseline": 70.0,
+            "improved": 83.0,
+            "delta": 13.0
+        },
+        {
+            "scope": "OVERALL",
+            "metric": "average_response_time",
+            "baseline": 3.306,
+            "improved": 6.515,
+            "delta": 3.209
+        }
+    ],
+    "rag_comparison": {
+        "baseline": {
+            "total_queries": 12,
+            "indexed_chunks": 6,
+            "top_k": 3,
+            "mean_precision_at_3": 33.33,
+            "mean_source_recall_at_3": 100.0,
+            "mean_reciprocal_rank": 1.0,
+            "hit_rate_at_3": 100,
+            "average_retrieval_time": 0.0147
+        },
+        "improved": {
+            "total_queries": 12,
+            "indexed_chunks": 38,
+            "top_k": 3,
+            "mean_precision_at_3": 94.45,
+            "mean_source_recall_at_3": 100.0,
+            "mean_reciprocal_rank": 1.0,
+            "hit_rate_at_3": 100,
+            "average_retrieval_time": 0.1135
+        },
+        "precision_at_3_delta": 61.12,
+        "indexed_chunks_delta": 32
+    }
+}

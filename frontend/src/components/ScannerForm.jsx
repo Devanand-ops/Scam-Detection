@@ -1,0 +1,342 @@
+
+import { useState } from "react";
+import {
+  ScanSearch,
+  Trash2,
+  AlertCircle,
+  ShieldCheck,
+  LoaderCircle
+} from "lucide-react";
+
+const inputClass = `w-full bg-slate-950
+  border border-slate-700 rounded-xl
+  px-4 py-3 text-white
+  placeholder:text-slate-500
+  focus:outline-none focus:border-sky-400
+  transition`;
+
+function ScannerForm({
+  activeTab,
+  onAnalyse,
+  onFormChange,
+  loading = false
+}) {
+
+  const [content, setContent] = useState("");
+  const [sender, setSender] = useState("");
+  const [subject, setSubject] = useState("");
+  const [error, setError] = useState("");
+
+  const placeholders = {
+    url: "https://example.com",
+    sms: "Paste your suspicious SMS here...",
+    email: "Paste the email body here...",
+    text: "Paste your suspicious message here..."
+  };
+
+  const labels = {
+    url: "Suspicious URL",
+    sms: "SMS Message",
+    email: "Email Body",
+    text: "Suspicious Message"
+  };
+
+  function validateForm() {
+
+    if (!content.trim()) {
+      return "Please enter suspicious content.";
+    }
+
+    if (content.length > 10000) {
+      return "Content cannot exceed 10000 characters.";
+    }
+
+    if (activeTab === "url") {
+
+      try {
+
+        const url = new URL(content.trim());
+
+        if (
+          !["http:", "https:"].includes(url.protocol)
+          || !url.hostname
+          || url.username
+          || url.password
+        ) {
+          return "Enter a valid HTTP or HTTPS URL without credentials.";
+        }
+
+      } catch {
+        return "Please enter a valid URL.";
+      }
+
+    }
+
+    return "";
+  }
+
+  function handleSubmit(event) {
+
+    event.preventDefault();
+
+    if (loading) return;
+
+    const validationError = validateForm();
+
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    setError("");
+
+    const requestData = {
+      input_type: activeTab,
+      content: content.trim(),
+      sender: activeTab === "email"
+        ? sender.trim() || null
+        : null,
+      subject: activeTab === "email"
+        ? subject.trim() || null
+        : null
+    };
+
+    onAnalyse(requestData);
+  }
+
+  function handleClear() {
+
+  if (loading) return;
+
+  setContent("");
+  setSender("");
+  setSubject("");
+  setError("");
+
+  onFormChange?.();
+
+}
+
+  return (
+
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-6 mt-6"
+    >
+
+      {/* Email-specific fields */}
+
+      {activeTab === "email" && (
+
+        <div className="space-y-5">
+
+          <div>
+
+            <label
+              htmlFor="sender"
+              className="block text-slate-300 mb-2"
+            >
+              Sender Email (Optional)
+            </label>
+
+            <input
+              id="sender"
+              type="email"
+              value={sender}
+              disabled={loading}
+              maxLength={320}
+              onChange={(e) => {
+                setSender(e.target.value);
+                onFormChange?.();
+              }}
+              placeholder="sender@example.com"
+              className={inputClass}
+            />
+
+          </div>
+
+          <div>
+
+            <label
+              htmlFor="subject"
+              className="block text-slate-300 mb-2"
+            >
+              Email Subject (Optional)
+            </label>
+
+            <input
+              id="subject"
+              type="text"
+              value={subject}
+              disabled={loading}
+              maxLength={500}
+              onChange={(e) => {
+                setSubject(e.target.value);
+                onFormChange?.();
+              }}
+              placeholder="Enter email subject"
+              className={inputClass}
+            />
+
+          </div>
+
+        </div>
+
+      )}
+
+      {/* Main content input */}
+
+      <div>
+
+        <label
+          htmlFor="content"
+          className="block text-slate-300 mb-2"
+        >
+          {labels[activeTab]}
+        </label>
+
+        {activeTab === "url" ? (
+
+          <input
+            id="content"
+            type="text"
+            inputMode="url"
+            value={content}
+            disabled={loading}
+            maxLength={10000}
+            placeholder={placeholders[activeTab]}
+            onChange={(e) => {
+              setContent(e.target.value);
+              setError("");
+              onFormChange?.();
+            }}
+            className={inputClass}
+          />
+
+        ) : (
+
+          <textarea
+            id="content"
+            rows={6}
+            value={content}
+            disabled={loading}
+            maxLength={10000}
+            placeholder={placeholders[activeTab]}
+            onChange={(e) => {
+              setContent(e.target.value);
+              setError("");
+              onFormChange?.();
+            }}
+            className={`${inputClass} resize-y`}
+          />
+
+        )}
+
+        <div className="flex justify-between mt-3">
+
+          <button
+            type="button"
+            disabled={loading}
+            onClick={handleClear}
+            className="flex items-center gap-2
+                       text-sm text-slate-400
+                       hover:text-red-400 transition"
+          >
+
+            <Trash2 size={16} />
+            Clear
+
+          </button>
+
+          <span className="text-sm text-slate-500">
+
+            {content.length}/10000 characters
+
+          </span>
+
+        </div>
+
+      </div>
+
+      {/* Error message */}
+
+      {error && (
+
+        <div
+          role="alert"
+          className="flex items-center gap-3
+                     bg-red-500/10 border
+                     border-red-500/30
+                     rounded-xl p-4 text-red-400"
+        >
+
+          <AlertCircle size={20} />
+
+          <span>{error}</span>
+
+        </div>
+
+      )}
+
+      {/* Submit button */}
+
+      
+<button
+  type="submit"
+  disabled={loading}
+  className="w-full flex items-center
+             justify-center gap-3
+             bg-sky-600 hover:bg-sky-500
+             rounded-xl py-4 text-white
+             font-semibold transition
+             disabled:opacity-50
+             disabled:cursor-not-allowed"
+>
+
+  {loading ? (
+
+    <>
+      <LoaderCircle
+        size={22}
+        className="animate-spin"
+      />
+
+      Analysing...
+
+    </>
+
+  ) : (
+
+    <>
+      <ScanSearch size={22} />
+
+      Analyse for Scams
+    </>
+
+  )}
+
+</button>
+
+
+      {/* Privacy warning */}
+
+      <div className="flex items-start gap-3
+                      text-sm text-slate-500">
+
+        <ShieldCheck size={20} className="shrink-0" />
+
+        <p>
+          Do not submit passwords, OTPs, banking
+          credentials or confidential information.
+          Future AI analysis may send submitted
+          content to external AI services.
+        </p>
+
+      </div>
+
+    </form>
+
+  );
+}
+
+export default ScannerForm;

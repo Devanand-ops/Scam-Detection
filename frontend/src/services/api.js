@@ -1,0 +1,88 @@
+
+import axios from "axios";
+
+const api = axios.create({
+
+  baseURL: import.meta.env.VITE_API_BASE_URL
+    || "http://127.0.0.1:8000",
+
+  timeout: 120000,
+
+  headers: {
+    "Content-Type": "application/json"
+  }
+
+});
+
+
+export async function checkBackendHealth(signal) {
+
+  const response = await api.get("/health", {
+    timeout: 5000,
+    signal
+  });
+
+  return response.data;
+
+}
+
+
+export async function detectScam(requestData, signal) {
+
+  const response = await api.post(
+    "/api/detect",
+    requestData,
+    { signal }
+  );
+
+  return response.data;
+
+}
+
+
+export function getApiError(error) {
+
+  if (axios.isCancel(error)) {
+    return "Analysis cancelled.";
+  }
+
+  if (
+    error.code === "ECONNABORTED" ||
+    error.code === "ETIMEDOUT"
+  ) {
+    return "Analysis timed out. Please try again.";
+  }
+
+  if (!error.response) {
+    return "Cannot connect to the backend. Check whether FastAPI is running.";
+  }
+
+  switch (error.response.status) {
+
+    case 400:
+      return error.response.data?.detail || "Invalid input. Please check your content.";
+
+    case 404:
+      return "Detection API endpoint was not found.";
+
+    case 422:
+      return "Input validation failed.";
+
+    case 429:
+      return "Too many requests. Please wait before trying again.";
+
+    case 500:
+      return "The detection engine encountered an internal error.";
+
+    case 503:
+      return "The detection service is temporarily unavailable.";
+
+    default:
+      return "Analysis failed. Please try again.";
+
+  }
+
+}
+
+
+export default api;

@@ -1,0 +1,423 @@
+{
+    "evaluation_method": "Source-level relevance proxy",
+    "summary": {
+        "total_queries": 12,
+        "indexed_chunks": 6,
+        "top_k": 3,
+        "mean_precision_at_3": 33.33,
+        "mean_source_recall_at_3": 100.0,
+        "mean_reciprocal_rank": 1.0,
+        "hit_rate_at_3": 100,
+        "average_retrieval_time": 0.0147
+    },
+    "query_results": [
+        {
+            "id": 1,
+            "query": "My bank account will be blocked unless I update my KYC.",
+            "expected_source": "kyc_scams.txt",
+            "retrieved_sources": [
+                "kyc_scams.txt",
+                "otp_scams.txt",
+                "upi_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0144,
+            "retrieved_documents": [
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.3557029366493225
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.5396469235420227
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.6838574409484863
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "query": "Someone sent a link asking me to verify my banking identity.",
+            "expected_source": "kyc_scams.txt",
+            "retrieved_sources": [
+                "kyc_scams.txt",
+                "otp_scams.txt",
+                "upi_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0164,
+            "retrieved_documents": [
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.45057928562164307
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.5255533456802368
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.563906192779541
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "query": "Enter your UPI PIN to receive cashback.",
+            "expected_source": "upi_scams.txt",
+            "retrieved_sources": [
+                "upi_scams.txt",
+                "otp_scams.txt",
+                "kyc_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0148,
+            "retrieved_documents": [
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.4889662265777588
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.7534114122390747
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.7549676299095154
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "query": "Scan this QR code to receive money in your bank account.",
+            "expected_source": "upi_scams.txt",
+            "retrieved_sources": [
+                "upi_scams.txt",
+                "kyc_scams.txt",
+                "otp_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0136,
+            "retrieved_documents": [
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.4639752507209778
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.6292006373405457
+                },
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.6681466102600098
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "query": "A caller asked me to share my one-time password.",
+            "expected_source": "otp_scams.txt",
+            "retrieved_sources": [
+                "otp_scams.txt",
+                "upi_scams.txt",
+                "kyc_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0158,
+            "retrieved_documents": [
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.675951361656189
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.7792743444442749
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.7967880964279175
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "query": "Share your verification code to unlock your account.",
+            "expected_source": "otp_scams.txt",
+            "retrieved_sources": [
+                "otp_scams.txt",
+                "upi_scams.txt",
+                "kyc_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0151,
+            "retrieved_documents": [
+                {
+                    "source": "otp_scams.txt",
+                    "category": "otp_scams",
+                    "distance": 0.6545610427856445
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.7161335349082947
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.7536028623580933
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "query": "Pay a registration fee to receive your job offer.",
+            "expected_source": "job_scams.txt",
+            "retrieved_sources": [
+                "job_scams.txt",
+                "upi_scams.txt",
+                "lottery_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.014,
+            "retrieved_documents": [
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.6900233626365662
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.8530215620994568
+                },
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.8865920305252075
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "query": "A recruiter is demanding money before issuing an appointment letter.",
+            "expected_source": "job_scams.txt",
+            "retrieved_sources": [
+                "job_scams.txt",
+                "upi_scams.txt",
+                "lottery_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0141,
+            "retrieved_documents": [
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.6148200631141663
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.6848141551017761
+                },
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.758237361907959
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "query": "Pay a delivery fee to release your parcel.",
+            "expected_source": "courier_scams.txt",
+            "retrieved_sources": [
+                "courier_scams.txt",
+                "upi_scams.txt",
+                "lottery_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0146,
+            "retrieved_documents": [
+                {
+                    "source": "courier_scams.txt",
+                    "category": "courier_scams",
+                    "distance": 0.571448564529419
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.8974643349647522
+                },
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.9365484118461609
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "query": "A caller claims my package contains illegal items and demands payment.",
+            "expected_source": "courier_scams.txt",
+            "retrieved_sources": [
+                "courier_scams.txt",
+                "upi_scams.txt",
+                "kyc_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0129,
+            "retrieved_documents": [
+                {
+                    "source": "courier_scams.txt",
+                    "category": "courier_scams",
+                    "distance": 0.5181933641433716
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.6554479002952576
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.7801979780197144
+                }
+            ]
+        },
+        {
+            "id": 11,
+            "query": "You have won a lottery. Pay a processing fee to claim it.",
+            "expected_source": "lottery_scams.txt",
+            "retrieved_sources": [
+                "lottery_scams.txt",
+                "job_scams.txt",
+                "kyc_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0156,
+            "retrieved_documents": [
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.47167372703552246
+                },
+                {
+                    "source": "job_scams.txt",
+                    "category": "job_scams",
+                    "distance": 0.6806780695915222
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.7045952081680298
+                }
+            ]
+        },
+        {
+            "id": 12,
+            "query": "An unknown person says I won a prize and asks for advance payment.",
+            "expected_source": "lottery_scams.txt",
+            "retrieved_sources": [
+                "lottery_scams.txt",
+                "upi_scams.txt",
+                "kyc_scams.txt"
+            ],
+            "retrieved_count": 3,
+            "relevant_count": 1,
+            "precision_at_3": 0.3333,
+            "source_recall_at_3": 1.0,
+            "reciprocal_rank": 1.0,
+            "hit_at_3": 1,
+            "retrieval_time": 0.0152,
+            "retrieved_documents": [
+                {
+                    "source": "lottery_scams.txt",
+                    "category": "lottery_scams",
+                    "distance": 0.4944137930870056
+                },
+                {
+                    "source": "upi_scams.txt",
+                    "category": "upi_scams",
+                    "distance": 0.6016120314598083
+                },
+                {
+                    "source": "kyc_scams.txt",
+                    "category": "kyc_scams",
+                    "distance": 0.7238295078277588
+                }
+            ]
+        }
+    ]
+}

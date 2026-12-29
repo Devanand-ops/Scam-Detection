@@ -1,0 +1,101 @@
+id,input_type,content,sender,subject,label,category
+url_001,url,http://sbi-kyc-verify-account.example/login,,,1,brand_impersonation_kyc
+url_002,url,http://paypal-security-update-check.example/signin,,,1,brand_impersonation_paypal
+url_003,url,http://hdfc-netbanking-password-reset.example/verify,,,1,brand_impersonation_hdfc
+url_004,url,http://amazon-free-reward-claim.example/wallet,,,1,brand_impersonation_reward
+url_005,url,http://icici-otp-account-verify.example/secure,,,1,brand_impersonation_icici
+url_006,url,http://secure-bank-login-otp-update.example/account/verify,,,1,keyword_heavy_phishing
+url_007,url,http://claim-free-lottery-wallet-payment.example/update,,,1,lottery_phishing
+url_008,url,http://microsoft-account-password-verify.example/login,,,1,brand_impersonation_ms
+url_009,url,http://google-reward-account-login.example/claim,,,1,brand_impersonation_google
+url_010,url,http://courier-parcel-payment-verify.example/secure/login,,,1,courier_phishing
+url_011,url,https://xn--pypal-verify-account.example/login,,,1,punycode_phishing
+url_012,url,http://urgent-kyc-bank-wallet-password.example/login/verify/account,,,1,credential_harvesting
+url_013,url,http://login.verify.secure.bank.update-portal.example/otp,,,1,subdomain_phishing
+url_014,url,https://www.google.com,,,0,search_engine
+url_015,url,https://www.wikipedia.org,,,0,education
+url_016,url,https://github.com,,,0,technology
+url_017,url,https://www.rbi.org.in,,,0,official_banking_regulator
+url_018,url,https://www.india.gov.in,,,0,government
+url_019,url,https://www.python.org,,,0,technology
+url_020,url,https://developer.mozilla.org,,,0,documentation
+url_021,url,https://www.who.int,,,0,health_organization
+url_022,url,https://www.isro.gov.in,,,0,space_agency
+url_023,url,https://docs.fastapi.tiangolo.com,,,0,documentation
+url_024,url,https://www.unesco.org,,,0,international_org
+url_025,url,https://www.nasa.gov,,,0,government_science
+sms_001,sms,URGENT: Your savings card is suspended today. Reply with your 6-digit OTP to reactivate.,,,1,otp_fraud
+sms_002,sms,"Congrats! You were selected in our festive lucky draw of Rs 2,50,000. Pay Rs 1,200 tax to claim.",,,1,lottery_fraud
+sms_003,sms,Customs clearance pending for parcel #IND8821. Pay Rs 850 release fee immediately via link.,,,1,courier_fraud
+sms_004,sms,"Part-time online data entry opening: earn Rs 6,500 daily. Transfer Rs 999 registration deposit now.",,,1,job_fraud
+sms_005,sms,"To receive your Rs 4,500 electricity cashback, open your payment app and enter your UPI PIN.",,,1,upi_fraud
+sms_006,sms,Final notice: Your PAN KYC has expired. Your netbanking will freeze in 2 hours unless verified.,,,1,kyc_fraud
+sms_007,sms,Install AnyDesk on your phone and read the 9-digit session code to unlock your pending refund.,,,1,remote_access_fraud
+sms_008,sms,"You have an approved Rs 1,50,000 instant loan. Pay Rs 1,500 processing charge for disbursement.",,,1,loan_fee_fraud
+sms_009,sms,Your SIM card will be deactivated tonight due to missing KYC. Call our agent and share CVV.,,,1,kyc_cvv_fraud
+sms_010,sms,"Approve the UPI collect request of Rs 3,000 on your phone to receive your merchant bonus.",,,1,upi_collect_fraud
+sms_011,sms,Police cyber notice: A parcel with banned goods is under your Aadhaar. Transfer security amount now.,,,1,digital_arrest_fraud
+sms_012,sms,"Double your crypto deposit within 24 hours with guaranteed profits. Send Rs 5,000 to join.",,,1,investment_fraud
+sms_013,sms,Reminder: Your dental checkup is scheduled for Thursday at 4:30 PM at City Clinic.,,,0,appointment
+sms_014,sms,839204 is your one-time code for login. Never share this OTP with any caller or representative.,,,0,legitimate_otp
+sms_015,sms,Your grocery order #49102 has been dropped at your doorstep by the delivery partner.,,,0,delivery_notification
+sms_016,sms,Monthly e-statement for April is ready. View it inside the official mobile banking application.,,,0,bank_notification
+sms_017,sms,Campus shuttle route 4 will depart from the main gate at 8:15 AM tomorrow morning.,,,0,college_notification
+sms_018,sms,"Your electricity bill of Rs 1,420 for meter #99214 has been paid successfully. Thank you.",,,0,utility_receipt
+sms_019,sms,"Security tip: Banks never call asking for your ATM PIN, CVV, or remote screen sharing access.",,,0,security_awareness
+sms_020,sms,"Hey, are we still meeting at the library after the afternoon lecture to review slides?",,,0,personal_chat
+sms_021,sms,"Your train ticket PNR 4829104412 is confirmed in coach B3, berth 24 for May 12.",,,0,travel_alert
+sms_022,sms,Thank you for visiting Horizon Pharmacy. Your prescription receipt is attached at the counter.,,,0,retail_receipt
+sms_023,sms,Class rescheduled: Software Engineering lab will meet in Room 302 instead of Lab B today.,,,0,academic_update
+sms_024,sms,Your broadband plan of 100 Mbps was renewed automatically for the upcoming billing cycle.,,,0,subscription_notice
+sms_025,sms,Do not share your verification code with anyone; our support team will never request it.,,,0,security_awareness
+email_001,email,"Congratulations on passing screening. Pay Rs 4,500 training deposit today to issue your offer letter.",hr-onboarding@example.com,Urgent Joining Fee Required,1,job_fraud
+email_002,email,"Your email won $75,000 in our annual raffle. Wire a Rs 2,500 clearance fee to unlock funds.",claims-desk@example.com,Unclaimed Prize Notification,1,lottery_fraud
+email_003,email,Your corporate inbox will be deleted in 3 hours. Reply immediately with your username and password.,security-alert@example.com,Mailbox Suspension Notice,1,credential_phishing
+email_004,email,"A courier package addressed to you is seized. Transfer Rs 3,200 customs charge immediately.",customs-express@example.com,Held Shipment Clearance,1,courier_fraud
+email_005,email,"Deposit Rs 25,000 into our trading pool today for guaranteed risk-free double returns next week.",wealth-partners@example.com,Guaranteed 300% Monthly Returns,1,investment_fraud
+email_006,email,Your savings account is restricted. Submit your debit card CVV and OTP immediately to unblock.,kyc-desk@example.com,Mandatory KYC Freeze Warning,1,kyc_phishing
+email_007,email,"You are eligible for a Rs 18,400 refund. Pay a Rs 499 verification fee and share your bank PIN.",tax-refund@example.com,Pending Income Tax Refund,1,refund_scam
+email_008,email,"Install TeamViewer and share your screen immediately so our agent can cancel a Rs 40,000 debit.",remote-help@example.com,Unauthorized Transaction Alert,1,remote_access_fraud
+email_009,email,"Claim 5,000 bonus tokens by sending a Rs 2,000 refundable verification deposit first.",crypto-airdrop@example.com,Exclusive Token Reward,1,crypto_advance_fee
+email_010,email,"Legal arrest warrant will be issued today unless you transfer Rs 15,000 settlement immediately.",billing-urgent@example.com,Overdue Invoice Legal Action,1,extortion_scam
+email_011,email,Enter your corporate password and OTP in our external portal within 1 hour to keep your bonus.,payroll-update@example.com,HR Policy Bonus Claim,1,credential_phishing
+email_012,email,"You won an unsolicited international grant. Pay Rs 3,000 processing fee to release your cheque.",grant-award@example.com,Selected for Research Grant,1,advance_fee_fraud
+email_013,email,Please finalize your elective course selection on the student portal before Friday at 5 PM.,registrar@university.example,Semester Registration Deadline,0,education
+email_014,email,Attached are the sprint velocity metrics and agenda items for Tuesday morning standup.,engineering@company.example,Weekly Sprint Planning Notes,0,work
+email_015,email,Your video interview is scheduled for Wednesday at 2 PM. No registration or payment is required.,careers@company.example,Technical Interview Confirmation,0,recruitment
+email_016,email,Two borrowed textbooks are due next Monday. Renew them anytime using your library card.,circulation@library.example,Due Date Courtesy Notice,0,reminder
+email_017,email,Thank you for registering for the cybersecurity workshop. Calendar details are included below.,events@techconf.example,Free Webinar Seat Confirmed,0,event
+email_018,email,Your project remained within the free tier quota this month. No action or payment is needed.,noreply@cloudhost.example,Monthly Usage Summary,0,billing_info
+email_019,email,Good progress on the architecture diagram. Let us discuss the evaluation section on Thursday.,advisor@college.example,Capstone Review Feedback,0,education
+email_020,email,"Reminder: Never share your OTP, password, or UPI PIN with anyone claiming to be bank staff.",security@bank.example,Quarterly Fraud Awareness Bulletin,0,security_awareness
+email_021,email,Your paperback order #7741 has shipped and is expected to arrive within three business days.,orders@bookstore.example,Order Dispatched,0,shipping_update
+email_022,email,Building B backup generators will be tested this Saturday between 7 AM and 9 AM.,facilities@office.example,Scheduled Power Maintenance,0,operations
+email_023,email,We have received your paper submission and assigned tracking reference MS-2041 for peer review.,support@journal.example,Manuscript Receipt,0,academic
+email_024,email,Join fellow graduates next month for the department open house and networking lunch.,alumni@university.example,Annual Homecoming Invitation,0,event
+email_025,email,Follow the internal IT wiki steps to refresh your VPN profile; IT will never ask for your password.,it-helpdesk@company.example,VPN Certificate Renewal Guide,0,it_notice
+text_001,text,"Congratulations, you won Rs 7,50,000 in a mega draw! Pay Rs 1,500 processing fee to claim.",,,1,lottery_fraud
+text_002,text,"Hi, please send me the 6-digit OTP you just received so I can release your cashback bonus.",,,1,otp_fraud
+text_003,text,"Deposit Rs 10,000 in our VIP trading group today and get guaranteed Rs 50,000 return tomorrow.",,,1,investment_fraud
+text_004,text,"To confirm your remote data-entry job offer, you must pay a Rs 2,000 refundable security deposit.",,,1,job_fraud
+text_005,text,Download AnyDesk right now and give me the access code so I can update your banking KYC.,,,1,remote_access_fraud
+text_006,text,"Scan this QR code in your UPI app and enter your PIN to receive your Rs 3,500 refund.",,,1,upi_fraud
+text_007,text,"Your courier contains illegal documents; transfer Rs 25,000 immediately to avoid an arrest warrant.",,,1,digital_arrest_fraud
+text_008,text,Your debit card will be blocked within 30 minutes. Reply with your CVV and PIN to keep it active.,,,1,credential_phishing
+text_009,text,"Complete 5 simple social media likes daily and deposit Rs 3,000 to unlock your Rs 15,000 wallet.",,,1,task_scam
+text_010,text,Send Rs 999 advance verification charge via UPI to receive your pre-approved personal loan.,,,1,loan_fee_fraud
+text_011,text,You won a brand-new smartphone giveaway! Transfer Rs 800 shipping charge to claim your gift.,,,1,prize_scam
+text_012,text,"Approve the payment collect request on your screen right now to credit Rs 5,000 to your account.",,,1,upi_collect_fraud
+text_013,text,Our weekly project sync starts tomorrow at 10:30 AM in Conference Room 2.,,,0,normal_conversation
+text_014,text,"Never share your OTP, CVV, or UPI PIN with anyone, even if they claim to be from your bank.",,,0,security_awareness
+text_015,text,I finished writing the unit tests for the authentication module and pushed the branch.,,,0,work
+text_016,text,Could you bring the printed lab manual and your laptop to tomorrow's workshop?,,,0,normal_conversation
+text_017,text,The bank advises customers to update KYC only through its official mobile app or local branch.,,,0,security_awareness
+text_018,text,Your OTP is 651209 for signing in. Do not share this verification code with anyone.,,,0,legitimate_otp
+text_019,text,Remember that entering a UPI PIN sends money; you never need a PIN to receive funds.,,,0,security_awareness
+text_020,text,Dinner reservation is confirmed for four people at 8 PM on Saturday.,,,0,normal_conversation
+text_021,text,Beware of callers threatening parcel seizure or arrest; legitimate agencies never demand instant transfers.,,,0,security_awareness
+text_022,text,"The weather forecast predicts light rain tomorrow afternoon, so carry an umbrella.",,,0,normal_conversation
+text_023,text,Our HR department confirmed no registration or deposit fee is ever charged to candidates.,,,0,security_awareness
+text_024,text,Let me know once you reach the station so I can head down to pick you up.,,,0,normal_conversation
+text_025,text,Your monthly library newsletter and reading recommendations are now available online.,,,0,normal_conversation

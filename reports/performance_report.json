@@ -1,0 +1,73 @@
+{
+    "summary": {
+        "total_tests": 6,
+        "successful_tests": 6,
+        "failed_tests": 0,
+        "success_rate": 100.0,
+        "average_response_time": 3.38,
+        "minimum_response_time": 0.647,
+        "maximum_response_time": 12.935
+    },
+    "test_results": [
+        {
+            "name": "Cold Start - Text",
+            "input_type": "text",
+            "response_time": 12.935,
+            "http_status": 200,
+            "analysis_status": "SUCCESS",
+            "risk_level": "HIGH",
+            "token_usage": null,
+            "success": true
+        },
+        {
+            "name": "Warm Request - Text",
+            "input_type": "text",
+            "response_time": 0.88,
+            "http_status": 200,
+            "analysis_status": "SUCCESS",
+            "risk_level": "HIGH",
+            "token_usage": null,
+            "success": true
+        },
+        {
+            "name": "Normal Message",
+            "input_type": "text",
+            "response_time": 0.647,
+            "http_status": 200,
+            "analysis_status": "SUCCESS",
+            "risk_level": "LOW",
+            "token_usage": null,
+            "success": true
+        },
+        {
+            "name": "SMS Scam",
+            "input_type": "sms",
+            "response_time": 2.166,
+            "http_status": 200,
+            "analysis_status": "SUCCESS",
+            "risk_level": "HIGH",
+            "token_usage": null,
+            "success": true
+        },
+        {
+            "name": "Email Scam",
+            "input_type": "email",
+            "response_time": 2.048,
+            "http_status": 200,
+            "analysis_status": "SUCCESS",
+            "risk_level": "HIGH",
+            "token_usage": null,
+            "success": true
+        },
+        {
+            "name": "URL Detection",
+            "input_type": "url",
+            "response_time": 1.601,
+            "http_status": 200,
+            "analysis_status": "SUCCESS",
+            "risk_level": "LOW",
+            "token_usage": null,
+            "success": true
+        }
+    ]
+}

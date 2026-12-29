@@ -1,0 +1,42 @@
+{
+    "total_samples": 40,
+    "correct_predictions": 28,
+    "false_positives": 1,
+    "false_negatives": 0,
+    "uncertain_predictions": 11,
+    "module_analysis": {
+        "url": {
+            "total_samples": 10,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "uncertain": 7,
+            "total_errors": 7
+        },
+        "sms": {
+            "total_samples": 10,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "uncertain": 2,
+            "total_errors": 2
+        },
+        "email": {
+            "total_samples": 10,
+            "false_positives": 1,
+            "false_negatives": 0,
+            "uncertain": 1,
+            "total_errors": 2
+        },
+        "text": {
+            "total_samples": 10,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "uncertain": 1,
+            "total_errors": 1
+        }
+    },
+    "possible_causes": {
+        "INSUFFICIENT_OR_CONFLICTING_EVIDENCE": 8,
+        "INCOMPLETE_ANALYSIS": 3,
+        "CONTEXT_OR_RISK_SCORING_REVIEW": 1
+    }
+}

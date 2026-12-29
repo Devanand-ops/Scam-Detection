@@ -1,0 +1,12 @@
+id,url,actual,prediction,classification,risk_level,risk_score,error,http_status,response_time,evaluation_status,module,content,analysis_complete,backend_status,conflict_detected,explanation,sender,subject,retrieved_sources,token_usage,error_type,possible_cause
+url_001,https://bank-kyc-update.example/verify,1,-1,UNCERTAIN,MEDIUM,40.0,,200,14.005,UNCERTAIN,url,,,,,,,,,,UNCERTAIN,INSUFFICIENT_OR_CONFLICTING_EVIDENCE
+url_002,https://free-lottery-reward.example/claim,1,-1,UNCERTAIN,MEDIUM,40.0,,200,1.562,UNCERTAIN,url,,,,,,,,,,UNCERTAIN,INSUFFICIENT_OR_CONFLICTING_EVIDENCE
+url_003,https://account-unblock.example/login,1,-1,UNCERTAIN,HIGH,70.0,,200,2.081,UNCERTAIN,url,,,,,,,,,,UNCERTAIN,INSUFFICIENT_OR_CONFLICTING_EVIDENCE
+url_004,https://courier-fee-payment.example/pay,1,-1,UNCERTAIN,MEDIUM,40.0,,200,1.615,UNCERTAIN,url,,,,,,,,,,UNCERTAIN,INSUFFICIENT_OR_CONFLICTING_EVIDENCE
+url_005,https://job-registration-fee.example/apply,1,-1,UNCERTAIN,MEDIUM,40.0,,200,1.915,UNCERTAIN,url,,,,,,,,,,UNCERTAIN,INSUFFICIENT_OR_CONFLICTING_EVIDENCE
+url_008,https://github.com,0,-1,UNCERTAIN,UNKNOWN,,Incomplete analysis,200,1.677,UNCERTAIN,url,,,,,,,,,,UNCERTAIN,INCOMPLETE_ANALYSIS
+url_010,https://www.india.gov.in,0,-1,UNCERTAIN,UNKNOWN,,Incomplete analysis,200,5.788,UNCERTAIN,url,,,,,,,,,,UNCERTAIN,INCOMPLETE_ANALYSIS
+sms_007,,0,-1,UNCERTAIN,MEDIUM,40.0,Uncertain or unmapped classification,200,1.088,UNCERTAIN,sms,Your OTP is 123456. Do not share it with anyone.,True,SUCCESS,False,Suspicious or incomplete evidence requires further review.,,,,,UNCERTAIN,INSUFFICIENT_OR_CONFLICTING_EVIDENCE
+sms_008,,0,-1,UNCERTAIN,UNKNOWN,,Incomplete analysis,200,9.242,UNCERTAIN,sms,Your order has been delivered successfully.,False,PARTIAL,,,,,,,UNCERTAIN,INCOMPLETE_ANALYSIS
+email_005,,1,-1,UNCERTAIN,MEDIUM,40.0,Uncertain or unmapped classification,200,1.153,UNCERTAIN,email,Transfer Rs. 10000 today for guaranteed double returns tomorrow.,True,SUCCESS,True,Detection components disagree. Independent verification is required.,investment@example.com,Guaranteed Profit,,,UNCERTAIN,INSUFFICIENT_OR_CONFLICTING_EVIDENCE
+text_004,,1,-1,UNCERTAIN,MEDIUM,40.0,Uncertain or unmapped classification,200,0.907,UNCERTAIN,text,You must pay a registration fee before receiving your job offer.,True,SUCCESS,False,Suspicious or incomplete evidence requires further review.,,,3.0,"{'prompt_tokens': 1029, 'completion_tokens': 359, 'total_tokens': 1388}",UNCERTAIN,INSUFFICIENT_OR_CONFLICTING_EVIDENCE

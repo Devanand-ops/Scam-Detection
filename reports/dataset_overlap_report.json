@@ -1,0 +1,13 @@
+{
+    "reference_corpus_entries": 5264,
+    "evaluation_samples": 100,
+    "overlap_removed_during_generation": 0,
+    "remaining_overlap_count": 0,
+    "remaining_overlap_samples": [],
+    "module_counts": {
+        "url": 25,
+        "sms": 25,
+        "email": 25,
+        "text": 25
+    }
+}

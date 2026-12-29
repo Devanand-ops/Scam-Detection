@@ -1,0 +1,55 @@
+# COURIER AND PARCEL SCAM INFORMATION
+
+## 1. Introduction
+Courier scams involve fraudsters impersonating delivery companies, postal services or customs authorities. They use fake parcel notifications to collect money or sensitive information.
+
+## 2. Common Courier Scam Types
+
+### Fake Delivery Fee
+Scammers claim that a parcel cannot be delivered until an additional delivery charge is paid.
+
+### Address Verification Fraud
+Victims receive messages claiming that their delivery address is incorrect and must be updated through an unknown link.
+
+### Customs Fee Fraud
+Fraudsters claim that an international parcel is held by customs and demand an advance payment.
+
+### Fake Police or Customs Threat
+Scammers claim that a parcel contains illegal items and threaten legal action to frighten victims into transferring money.
+
+### Fake Parcel Tracking
+Fraudulent websites imitate courier tracking pages and collect personal or payment information.
+
+## 3. Common Warning Signs
+1. Unexpected parcel notifications.
+2. Requests for small delivery fees through unknown links.
+3. Threats of parcel seizure or legal action.
+4. Suspicious tracking websites.
+5. Requests for OTP or card information.
+6. Urgent address verification requests.
+7. Unexpected international customs payment demands.
+
+## 4. Example Scam Messages
+
+Example 1:
+Your parcel is on hold due to an incomplete address. Update your details using this link.
+
+Example 2:
+Your shipment is pending. Pay the delivery fee immediately to avoid cancellation.
+
+Example 3:
+A suspicious package has been identified in your name. Pay the customs clearance charge immediately.
+
+## 5. Safety Recommendations
+1. Verify shipment details using the courier company's official website.
+2. Do not trust unexpected delivery links.
+3. Never share OTPs or banking credentials.
+4. Contact the courier through verified contact information.
+5. Do not make payments through unknown links.
+6. Report suspicious delivery messages.
+
+## 6. Category
+COURIER FRAUD
+
+## 7. Keywords
+courier, parcel, shipment, delivery fee, tracking, customs, address verification, package, shipment hold, clearance charge.

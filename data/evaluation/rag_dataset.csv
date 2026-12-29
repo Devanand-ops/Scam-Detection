@@ -1,0 +1,13 @@
+id,query,expected_source
+1,My bank account will be blocked unless I update my KYC.,kyc_scams.txt
+2,Someone sent a link asking me to verify my banking identity.,kyc_scams.txt
+3,Enter your UPI PIN to receive cashback.,upi_scams.txt
+4,Scan this QR code to receive money in your bank account.,upi_scams.txt
+5,A caller asked me to share my one-time password.,otp_scams.txt
+6,Share your verification code to unlock your account.,otp_scams.txt
+7,Pay a registration fee to receive your job offer.,job_scams.txt
+8,A recruiter is demanding money before issuing an appointment letter.,job_scams.txt
+9,Pay a delivery fee to release your parcel.,courier_scams.txt
+10,A caller claims my package contains illegal items and demands payment.,courier_scams.txt
+11,You have won a lottery. Pay a processing fee to claim it.,lottery_scams.txt
+12,An unknown person says I won a prize and asks for advance payment.,lottery_scams.txt

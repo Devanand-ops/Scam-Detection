@@ -1,0 +1,26 @@
+id,input_type,content,sender,subject,label,category
+sms_001,sms,URGENT: Your savings card is suspended today. Reply with your 6-digit OTP to reactivate.,,,1,otp_fraud
+sms_002,sms,"Congrats! You were selected in our festive lucky draw of Rs 2,50,000. Pay Rs 1,200 tax to claim.",,,1,lottery_fraud
+sms_003,sms,Customs clearance pending for parcel #IND8821. Pay Rs 850 release fee immediately via link.,,,1,courier_fraud
+sms_004,sms,"Part-time online data entry opening: earn Rs 6,500 daily. Transfer Rs 999 registration deposit now.",,,1,job_fraud
+sms_005,sms,"To receive your Rs 4,500 electricity cashback, open your payment app and enter your UPI PIN.",,,1,upi_fraud
+sms_006,sms,Final notice: Your PAN KYC has expired. Your netbanking will freeze in 2 hours unless verified.,,,1,kyc_fraud
+sms_007,sms,Install AnyDesk on your phone and read the 9-digit session code to unlock your pending refund.,,,1,remote_access_fraud
+sms_008,sms,"You have an approved Rs 1,50,000 instant loan. Pay Rs 1,500 processing charge for disbursement.",,,1,loan_fee_fraud
+sms_009,sms,Your SIM card will be deactivated tonight due to missing KYC. Call our agent and share CVV.,,,1,kyc_cvv_fraud
+sms_010,sms,"Approve the UPI collect request of Rs 3,000 on your phone to receive your merchant bonus.",,,1,upi_collect_fraud
+sms_011,sms,Police cyber notice: A parcel with banned goods is under your Aadhaar. Transfer security amount now.,,,1,digital_arrest_fraud
+sms_012,sms,"Double your crypto deposit within 24 hours with guaranteed profits. Send Rs 5,000 to join.",,,1,investment_fraud
+sms_013,sms,Reminder: Your dental checkup is scheduled for Thursday at 4:30 PM at City Clinic.,,,0,appointment
+sms_014,sms,839204 is your one-time code for login. Never share this OTP with any caller or representative.,,,0,legitimate_otp
+sms_015,sms,Your grocery order #49102 has been dropped at your doorstep by the delivery partner.,,,0,delivery_notification
+sms_016,sms,Monthly e-statement for April is ready. View it inside the official mobile banking application.,,,0,bank_notification
+sms_017,sms,Campus shuttle route 4 will depart from the main gate at 8:15 AM tomorrow morning.,,,0,college_notification
+sms_018,sms,"Your electricity bill of Rs 1,420 for meter #99214 has been paid successfully. Thank you.",,,0,utility_receipt
+sms_019,sms,"Security tip: Banks never call asking for your ATM PIN, CVV, or remote screen sharing access.",,,0,security_awareness
+sms_020,sms,"Hey, are we still meeting at the library after the afternoon lecture to review slides?",,,0,personal_chat
+sms_021,sms,"Your train ticket PNR 4829104412 is confirmed in coach B3, berth 24 for May 12.",,,0,travel_alert
+sms_022,sms,Thank you for visiting Horizon Pharmacy. Your prescription receipt is attached at the counter.,,,0,retail_receipt
+sms_023,sms,Class rescheduled: Software Engineering lab will meet in Room 302 instead of Lab B today.,,,0,academic_update
+sms_024,sms,Your broadband plan of 100 Mbps was renewed automatically for the upcoming billing cycle.,,,0,subscription_notice
+sms_025,sms,Do not share your verification code with anyone; our support team will never request it.,,,0,security_awareness

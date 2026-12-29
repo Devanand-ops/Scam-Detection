@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: scamshield-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_FALLBACK_MODELS
+        value: openai/gpt-oss-120b,openai/gpt-oss-safeguard-20b
+      - key: URLHAUS_AUTH_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://frontend-seven-beta-v2b5401jcx.vercel.app
+      - key: ALLOWED_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: CHROMA_DB_PATH
+        value: /app/data/chroma_db
+      - key: DETECTION_RATE_LIMIT
+        value: 30/minute
+      - key: RATE_LIMIT_STORAGE_URI
+        value: memory://

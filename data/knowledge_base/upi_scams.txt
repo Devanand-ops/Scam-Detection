@@ -1,0 +1,51 @@
+# UPI SCAM INFORMATION
+
+## 1. Introduction
+UPI scams involve fraudsters misusing Unified Payments Interface (UPI) transactions to steal money or obtain sensitive financial information from victims.
+
+## 2. Common UPI Scam Types
+
+### Fake Payment Requests
+Fraudsters send UPI collect requests pretending to transfer money. Victims may unknowingly approve a request that sends money from their account.
+
+### QR Code Scams
+Scammers send QR codes claiming that scanning them will help receive money. In reality, scanning and authorizing a payment may transfer money to the fraudster.
+
+### Fake Customer Support
+Fraudsters impersonate bank or payment application customer support representatives and request UPI PINs, OTPs or screen-sharing access.
+
+### Payment Screenshot Fraud
+Fraudsters show edited payment screenshots to convince sellers that a payment has been completed.
+
+## 3. Common Warning Signs
+1. Unexpected UPI collect requests.
+2. Requests to enter a UPI PIN to receive money.
+3. Unknown QR codes sent by strangers.
+4. Requests for OTP or banking credentials.
+5. Pressure to approve payment requests immediately.
+6. Fake customer support numbers.
+
+## 4. Example Scam Messages
+
+Example 1:
+You have received a payment request. Enter your UPI PIN to receive the amount.
+
+Example 2:
+Scan this QR code to receive your refund immediately.
+
+Example 3:
+Your payment is pending. Share your OTP with our support team.
+
+## 5. Safety Recommendations
+1. Never share your UPI PIN or OTP.
+2. Remember that a UPI PIN authorizes a payment; it is not required merely to receive money.
+3. Verify transactions using your official payment application.
+4. Do not trust payment screenshots alone.
+5. Avoid unknown QR codes and collect requests.
+6. Contact your bank through official channels.
+
+## 6. Category
+UPI FRAUD
+
+## 7. Keywords
+UPI, QR code, collect request, payment approval, UPI PIN, refund, payment pending, transaction, OTP, bank account.

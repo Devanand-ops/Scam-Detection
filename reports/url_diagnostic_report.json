@@ -1,0 +1,270 @@
+[
+    {
+        "url": "https://account-unblock.example/login",
+        "http_status": 200,
+        "backend_status": "SUCCESS",
+        "traditional_detection": {
+            "url": "https://account-unblock.example/login",
+            "final_status": "No obvious warning signs",
+            "risk_score": 10,
+            "rule_analysis": {
+                "url": "https://account-unblock.example/login",
+                "domain": "account-unblock.example",
+                "registered_domain": "account-unblock.example",
+                "status": "No obvious warning signs",
+                "risk_score": 10,
+                "reasons": [
+                    "Suspicious keyword: login",
+                    "Suspicious keyword: account"
+                ]
+            },
+            "threat_intelligence": {
+                "status": "NOT_FOUND",
+                "is_malicious": null,
+                "message": "URL not found in URLhaus database"
+            },
+            "redirect_analysis": {
+                "status": "DISABLED",
+                "redirect_chain": [],
+                "message": "Live URL fetching is disabled for security reasons."
+            }
+        },
+        "ai_assessment": {
+            "classification": "POTENTIAL_SCAM",
+            "scam_type": "PHISHING",
+            "risk_level": "MEDIUM",
+            "warning_signs": [
+                "Suspicious domain ('.example' is a reserved test domain, not a real service)",
+                "Suspicious keywords in URL path (\"login\", \"account\")",
+                "No threat intelligence matches found"
+            ],
+            "explanation": "The URL points to a domain that is reserved for documentation and testing purposes, yet it contains typical phishing indicators such as \"login\" and \"account\" in the path. The lack of any known malicious reputation in threat intelligence databases does not prove safety, but the combination of an unregistered domain and suspicious keywords suggests a high likelihood of a phishing attempt.",
+            "recommendations": [
+                "Verify the URL against the official domain of the service you expect to use; do not rely on this address.",
+                "Never enter credentials or personal information on a site with a suspicious or unfamiliar domain.",
+                "Use a browser or security tool that blocks known phishing sites.",
+                "Enable two\u2011factor authentication on your accounts to mitigate potential credential compromise.",
+                "If you suspect the link is malicious, report it to your organization\u2019s security team or a trusted reporting service."
+            ]
+        },
+        "final_assessment": {
+            "risk_score": 40,
+            "risk_level": "MEDIUM",
+            "classification": "UNCERTAIN",
+            "conflict_detected": true,
+            "analysis_complete": true,
+            "evidence": [
+                {
+                    "source": "Traditional Detector",
+                    "score": 10.0,
+                    "reason": "Traditional risk assessment"
+                },
+                {
+                    "source": "AI Assessment",
+                    "score": 40,
+                    "reason": "MEDIUM AI risk level"
+                }
+            ],
+            "explanation": "Detection components disagree. Independent verification is required."
+        },
+        "error": null,
+        "response_time": 14.286
+    },
+    {
+        "url": "https://bank-kyc-update.example/verify",
+        "http_status": 200,
+        "backend_status": "SUCCESS",
+        "traditional_detection": {
+            "url": "https://bank-kyc-update.example/verify",
+            "final_status": "No obvious warning signs",
+            "risk_score": 15,
+            "rule_analysis": {
+                "url": "https://bank-kyc-update.example/verify",
+                "domain": "bank-kyc-update.example",
+                "registered_domain": "bank-kyc-update.example",
+                "status": "No obvious warning signs",
+                "risk_score": 15,
+                "reasons": [
+                    "Suspicious keyword: verify",
+                    "Suspicious keyword: bank",
+                    "Suspicious keyword: update"
+                ]
+            },
+            "threat_intelligence": {
+                "status": "NOT_FOUND",
+                "is_malicious": null,
+                "message": "URL not found in URLhaus database"
+            },
+            "redirect_analysis": {
+                "status": "DISABLED",
+                "redirect_chain": [],
+                "message": "Live URL fetching is disabled for security reasons."
+            }
+        },
+        "ai_assessment": {
+            "classification": "POTENTIAL_SCAM",
+            "scam_type": "KYC_FRAUD",
+            "risk_level": "MEDIUM",
+            "warning_signs": [
+                "Suspicious keyword: verify",
+                "Suspicious keyword: bank",
+                "Suspicious keyword: update",
+                "Unknown domain not recognized as official bank"
+            ],
+            "explanation": "The URL contains keywords commonly used in KYC fraud scams and matches patterns described in the knowledge base. The detector reports no obvious warning signs, but the presence of these keywords and the domain being unverified raise suspicion. The risk score of 15 suggests some risk but not high. The content aligns with known KYC scam characteristics such as requesting account updates via unknown links.",
+            "recommendations": [
+                "Do not click the link or enter any personal information.",
+                "Verify the authenticity of the request by visiting the official bank website or calling the bank\u2019s official customer service number.",
+                "Never share OTPs, passwords, or banking credentials on unknown websites.",
+                "If you suspect a scam, report the URL to your bank\u2019s fraud department and to relevant authorities."
+            ]
+        },
+        "final_assessment": {
+            "risk_score": 40,
+            "risk_level": "MEDIUM",
+            "classification": "UNCERTAIN",
+            "conflict_detected": true,
+            "analysis_complete": true,
+            "evidence": [
+                {
+                    "source": "Traditional Detector",
+                    "score": 15.0,
+                    "reason": "Traditional risk assessment"
+                },
+                {
+                    "source": "AI Assessment",
+                    "score": 40,
+                    "reason": "MEDIUM AI risk level"
+                }
+            ],
+            "explanation": "Detection components disagree. Independent verification is required."
+        },
+        "error": null,
+        "response_time": 1.843
+    },
+    {
+        "url": "https://github.com",
+        "http_status": 200,
+        "backend_status": "SUCCESS",
+        "traditional_detection": {
+            "url": "https://github.com",
+            "final_status": "No obvious warning signs",
+            "risk_score": 0,
+            "rule_analysis": {
+                "url": "https://github.com",
+                "domain": "github.com",
+                "registered_domain": "github.com",
+                "status": "No obvious warning signs",
+                "risk_score": 0,
+                "reasons": []
+            },
+            "threat_intelligence": {
+                "status": "NOT_FOUND",
+                "is_malicious": null,
+                "message": "URL not found in URLhaus database"
+            },
+            "redirect_analysis": {
+                "status": "DISABLED",
+                "redirect_chain": [],
+                "message": "Live URL fetching is disabled for security reasons."
+            }
+        },
+        "ai_assessment": {
+            "classification": "NO_OBVIOUS_WARNING_SIGNS",
+            "scam_type": "",
+            "risk_level": "LOW",
+            "warning_signs": [],
+            "explanation": "The provided URL points to https://github.com, a well-known and widely used code hosting platform. The detector evidence indicates no obvious warning signs, a risk score of 0, and no malicious indicators in threat intelligence databases. No redirects or suspicious patterns were detected. Based on the available evidence, the URL appears to be legitimate.",
+            "recommendations": [
+                "Verify the URL by checking the domain spelling and ensuring it uses HTTPS.",
+                "Keep your browser and security software up to date.",
+                "Avoid clicking on links from unknown or untrusted sources.",
+                "If you are prompted for credentials, confirm you are on the official site before entering any information."
+            ]
+        },
+        "final_assessment": {
+            "risk_score": 15,
+            "risk_level": "LOW",
+            "classification": "NO_OBVIOUS_WARNING_SIGNS",
+            "conflict_detected": false,
+            "analysis_complete": true,
+            "evidence": [
+                {
+                    "source": "Traditional Detector",
+                    "score": 0,
+                    "reason": "Traditional risk assessment"
+                },
+                {
+                    "source": "AI Assessment",
+                    "score": 15,
+                    "reason": "LOW AI risk level"
+                }
+            ],
+            "explanation": "No strong warning signs were detected. This does not guarantee safety."
+        },
+        "error": null,
+        "response_time": 2.257
+    },
+    {
+        "url": "https://www.google.com",
+        "http_status": 200,
+        "backend_status": "SUCCESS",
+        "traditional_detection": {
+            "url": "https://www.google.com",
+            "final_status": "No obvious warning signs",
+            "risk_score": 0,
+            "rule_analysis": {
+                "url": "https://www.google.com",
+                "domain": "www.google.com",
+                "registered_domain": "google.com",
+                "status": "No obvious warning signs",
+                "risk_score": 0,
+                "reasons": []
+            },
+            "threat_intelligence": {
+                "status": "NOT_FOUND",
+                "is_malicious": null,
+                "message": "URL not found in URLhaus database"
+            },
+            "redirect_analysis": {
+                "status": "DISABLED",
+                "redirect_chain": [],
+                "message": "Live URL fetching is disabled for security reasons."
+            }
+        },
+        "ai_assessment": {
+            "classification": "NO_OBVIOUS_WARNING_SIGNS",
+            "scam_type": "",
+            "risk_level": "LOW",
+            "warning_signs": [],
+            "explanation": "The URL provided (https://www.google.com) is a well-known, reputable domain with no indicators of phishing, malware, or other malicious activity in the supplied detector evidence. The retrieved knowledge about lottery scams does not match the content or domain of the URL, and no suspicious patterns were detected.",
+            "recommendations": [
+                "Verify the URL by checking the domain spelling and SSL certificate before entering any personal information.",
+                "Maintain up-to-date antivirus and browser security settings.",
+                "If you receive unexpected messages claiming a prize, treat them with caution and verify through official channels."
+            ]
+        },
+        "final_assessment": {
+            "risk_score": 15,
+            "risk_level": "LOW",
+            "classification": "NO_OBVIOUS_WARNING_SIGNS",
+            "conflict_detected": false,
+            "analysis_complete": true,
+            "evidence": [
+                {
+                    "source": "Traditional Detector",
+                    "score": 0,
+                    "reason": "Traditional risk assessment"
+                },
+                {
+                    "source": "AI Assessment",
+                    "score": 15,
+                    "reason": "LOW AI risk level"
+                }
+            ],
+            "explanation": "No strong warning signs were detected. This does not guarantee safety."
+        },
+        "error": null,
+        "response_time": 1.56
+    }
+]

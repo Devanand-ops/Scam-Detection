@@ -1,0 +1,40 @@
+# Virtual environment
+.venv/
+.venv312/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables & local backups
+.env
+frontend/src/.env
+.vercel
+frontend/.vercel
+backups/
+*.bak
+
+# Large datasets & trained model weights
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+models/*
+!models/.gitkeep
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

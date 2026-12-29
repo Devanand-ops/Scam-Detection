@@ -1,0 +1,27 @@
+
+KYC SCAM INFORMATION
+
+KYC scams involve fraudsters pretending to represent
+banks or financial institutions.
+
+Common warning signs:
+
+1. Messages claiming that bank accounts will be blocked.
+2. Requests to update KYC through unknown links.
+3. Requests for OTP, PIN or banking passwords.
+4. Messages creating urgency or threatening account suspension.
+5. Links directing users to fake banking websites.
+
+Safety recommendations:
+
+1. Never share OTP or UPI PIN.
+2. Never enter banking credentials on unknown websites.
+3. Contact the bank using its official website or phone number.
+4. Verify account-related notifications through official channels.
+
+Example scam message:
+
+Your bank account will be blocked today.
+Update your KYC immediately using this link.
+
+Category: KYC Fraud
