@@ -19,15 +19,31 @@ def detect_combined_sms(message):
             "rule_analysis": rule_result
         }
 
+    matched_categories = rule_result.get(
+        "matched_categories", []
+    )
+
+    if model_result.get("status") == "SKIPPED":
+        rule_status = rule_result.get("status", "NO RULE MATCH")
+        if rule_status == "HIGH RISK" or len(matched_categories) >= 2:
+            final_status = "POTENTIAL SCAM"
+        elif rule_status == "REVIEW" or len(matched_categories) == 1:
+            final_status = "REVIEW REQUIRED"
+        else:
+            final_status = "NO OBVIOUS WARNING SIGNS"
+        return {
+            "original_message": message,
+            "final_status": final_status,
+            "model_analysis": model_result,
+            "rule_analysis": rule_result,
+            "matched_categories": matched_categories
+        }
+
     model_label = model_result.get(
         "classification", ""
     ).lower()
 
     model_confidence = model_result.get("confidence", 0)
-
-    matched_categories = rule_result.get(
-        "matched_categories", []
-    )
 
     # Step 3: Combine both results
     if (

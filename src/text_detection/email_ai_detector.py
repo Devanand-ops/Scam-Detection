@@ -1,4 +1,5 @@
 
+import os
 from src.core.model_manager import get_sms_classifier
 
 
@@ -13,6 +14,14 @@ def classify_email(subject, body):
         return {
             "status": "INVALID",
             "message": "Email subject and body are empty."
+        }
+
+    if (os.getenv("LOW_MEMORY_MODE") or os.getenv("RENDER", "false")).lower() == "true":
+        return {
+            "status": "SKIPPED",
+            "classification": "UNKNOWN",
+            "confidence": 0,
+            "message": "Transformer classifier skipped in low-memory mode."
         }
 
     try:

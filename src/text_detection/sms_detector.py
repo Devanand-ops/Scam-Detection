@@ -1,32 +1,32 @@
 
 import importlib.util
+import os
 
 from huggingface_hub import hf_hub_download
-from transformers import pipeline
 from src.core.model_manager import get_sms_classifier
 
 MODEL_NAME = "rasheq/scam-shield-distilbert"
 MODEL_VERSION = "v2.0.0"
 
-print("Loading SMS Scam Detection Model...")
-
-# Download the model's official preprocessing utility
-utility_path = hf_hub_download(
-    repo_id=MODEL_NAME,
-    filename="text_utils.py",
-    revision=MODEL_VERSION
-)
-
-spec = importlib.util.spec_from_file_location(
-    "text_utils",
-    utility_path
-)
-
-text_utils = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(text_utils)
+_text_utils = None
 
 
-print("SMS Model Loaded Successfully!")
+def _get_text_utils():
+    global _text_utils
+    if _text_utils is None:
+        utility_path = hf_hub_download(
+            repo_id=MODEL_NAME,
+            filename="text_utils.py",
+            revision=MODEL_VERSION
+        )
+        spec = importlib.util.spec_from_file_location(
+            "text_utils",
+            utility_path
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _text_utils = mod
+    return _text_utils
 
 
 def detect_sms(message):
@@ -40,7 +40,16 @@ def detect_sms(message):
             "message": "SMS is too short for reliable classification."
         }
 
+    if (os.getenv("LOW_MEMORY_MODE") or os.getenv("RENDER", "false")).lower() == "true":
+        return {
+            "status": "SKIPPED",
+            "classification": "UNKNOWN",
+            "confidence": 0,
+            "message": "Transformer classifier skipped in low-memory mode."
+        }
+
     try:
+        text_utils = _get_text_utils()
         cleaned_message = text_utils.prepare_v2(message)
 
         classifier = get_sms_classifier()

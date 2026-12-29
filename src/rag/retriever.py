@@ -2,16 +2,13 @@
 import hashlib
 import json
 import math
+import os
 import re
 from collections import Counter
 
 from src.rag.knowledge_base import (
     collection,
     ensure_knowledge_base_loaded
-)
-
-from src.core.model_manager import (
-    get_embedding_model
 )
 
 from src.rag.config import (
@@ -155,6 +152,42 @@ def _rerank_candidate(query_tokens, query_bigrams, doc_text, metadata, semantic_
     return round(min(1.0, max(0.0, rerank_score)), 4)
 
 
+def _compute_tfidf_cosine_scores(query_tokens, docs):
+    """Lightweight pure-Python TF-IDF cosine similarity for low-memory environments."""
+    if not query_tokens or not docs:
+        return {}
+
+    n_docs = len(docs)
+    doc_tokens_map = {}
+    df = Counter()
+    for doc_id, text in docs:
+        tokens = _tokenize(text, expand_synonyms=False)
+        doc_tokens_map[doc_id] = tokens
+        for term in set(tokens):
+            df[term] += 1
+
+    idf = {
+        term: math.log((n_docs + 1.0) / (freq + 1.0)) + 1.0
+        for term, freq in df.items()
+    }
+
+    q_tf = Counter(query_tokens)
+    q_vec = {t: c * idf.get(t, 1.0) for t, c in q_tf.items()}
+    q_norm = math.sqrt(sum(v * v for v in q_vec.values())) or 1.0
+
+    scores = {}
+    for doc_id, tokens in doc_tokens_map.items():
+        if not tokens:
+            scores[doc_id] = 0.0
+            continue
+        d_tf = Counter(tokens)
+        d_vec = {t: c * idf.get(t, 1.0) for t, c in d_tf.items()}
+        d_norm = math.sqrt(sum(v * v for v in d_vec.values())) or 1.0
+        dot = sum(q_vec[t] * d_vec.get(t, 0.0) for t in q_vec)
+        scores[doc_id] = max(0.0, min(1.0, dot / (q_norm * d_norm)))
+    return scores
+
+
 def retrieve_knowledge(query, top_k=TOP_K):
 
     if not query or not str(query).strip():
@@ -163,34 +196,19 @@ def retrieve_knowledge(query, top_k=TOP_K):
     if top_k <= 0:
         return []
 
-    document_count = ensure_knowledge_base_loaded()
+    low_memory = (
+        os.getenv("LOW_MEMORY_MODE")
+        or os.getenv("RENDER", "false")
+    ).lower() == "true"
+
+    document_count = collection.count()
+    if document_count == 0:
+        document_count = ensure_knowledge_base_loaded()
 
     if document_count == 0:
         raise RuntimeError(
             "Knowledge base is empty. Run ingestion first."
         )
-
-    model = get_embedding_model()
-
-    query_embedding = model.encode(
-        [query],
-        normalize_embeddings=True
-    ).tolist()
-
-    candidate_count = min(
-        max(SEARCH_CANDIDATES, top_k * 3),
-        document_count
-    )
-
-    semantic_results = collection.query(
-        query_embeddings=query_embedding,
-        n_results=candidate_count,
-        include=[
-            "documents",
-            "metadatas",
-            "distances"
-        ]
-    )
 
     all_records = collection.get(
         include=["documents", "metadatas"]
@@ -208,52 +226,90 @@ def retrieve_knowledge(query, top_k=TOP_K):
         list(zip(all_ids, all_docs))
     )
 
-    # Build candidate pool from both semantic top-N and keyword top-N
+    candidate_count = min(
+        max(SEARCH_CANDIDATES, top_k * 3),
+        document_count
+    )
+
     candidates = {}
 
-    sem_ids = (semantic_results.get("ids") or [[]])[0]
-    sem_docs = (semantic_results.get("documents") or [[]])[0]
-    sem_metas = (semantic_results.get("metadatas") or [[]])[0]
-    sem_dists = (semantic_results.get("distances") or [[]])[0]
-
-    for doc_id, doc, meta, dist in zip(sem_ids, sem_docs, sem_metas, sem_dists):
-        if not doc:
-            continue
-        candidates[doc_id] = {
-            "id": doc_id,
-            "content": doc,
-            "metadata": meta or {},
-            "distance": float(dist)
-        }
-
-    # Add top keyword candidates that may not be in semantic top-N
-    top_keyword_ids = sorted(
-        bm25_scores.keys(),
-        key=lambda did: bm25_scores[did],
-        reverse=True
-    )[:candidate_count]
-
-    id_to_record = {
-        did: (doc, meta or {})
-        for did, doc, meta in zip(all_ids, all_docs, all_metas)
-    }
-
-    for doc_id in top_keyword_ids:
-        if bm25_scores.get(doc_id, 0.0) <= 0.0:
-            continue
-        if doc_id not in candidates and doc_id in id_to_record:
-            doc, meta = id_to_record[doc_id]
+    if low_memory:
+        tfidf_scores = _compute_tfidf_cosine_scores(
+            query_tokens,
+            list(zip(all_ids, all_docs))
+        )
+        for doc_id, doc, meta in zip(all_ids, all_docs, all_metas):
             if not doc:
                 continue
-            doc_emb = model.encode([doc], normalize_embeddings=True)[0]
-            q_emb = query_embedding[0]
-            cosine_sim = sum(a * b for a, b in zip(q_emb, doc_emb))
+            sim = tfidf_scores.get(doc_id, 0.0)
             candidates[doc_id] = {
                 "id": doc_id,
                 "content": doc,
-                "metadata": meta,
-                "distance": max(0.0, 1.0 - float(cosine_sim))
+                "metadata": meta or {},
+                "distance": round(max(0.0, 1.0 - sim), 4)
             }
+    else:
+        from src.core.model_manager import get_embedding_model
+
+        model = get_embedding_model()
+
+        query_embedding = model.encode(
+            [query],
+            normalize_embeddings=True
+        ).tolist()
+
+        semantic_results = collection.query(
+            query_embeddings=query_embedding,
+            n_results=candidate_count,
+            include=[
+                "documents",
+                "metadatas",
+                "distances"
+            ]
+        )
+
+        sem_ids = (semantic_results.get("ids") or [[]])[0]
+        sem_docs = (semantic_results.get("documents") or [[]])[0]
+        sem_metas = (semantic_results.get("metadatas") or [[]])[0]
+        sem_dists = (semantic_results.get("distances") or [[]])[0]
+
+        for doc_id, doc, meta, dist in zip(sem_ids, sem_docs, sem_metas, sem_dists):
+            if not doc:
+                continue
+            candidates[doc_id] = {
+                "id": doc_id,
+                "content": doc,
+                "metadata": meta or {},
+                "distance": float(dist)
+            }
+
+        top_keyword_ids = sorted(
+            bm25_scores.keys(),
+            key=lambda did: bm25_scores[did],
+            reverse=True
+        )[:candidate_count]
+
+        id_to_record = {
+            did: (doc, meta or {})
+            for did, doc, meta in zip(all_ids, all_docs, all_metas)
+        }
+
+        for doc_id in top_keyword_ids:
+            if bm25_scores.get(doc_id, 0.0) <= 0.0:
+                continue
+            if doc_id not in candidates and doc_id in id_to_record:
+                doc, meta = id_to_record[doc_id]
+                if not doc:
+                    continue
+                doc_emb = model.encode([doc], normalize_embeddings=True)[0]
+                q_emb = query_embedding[0]
+                cosine_sim = sum(a * b for a, b in zip(q_emb, doc_emb))
+                candidates[doc_id] = {
+                    "id": doc_id,
+                    "content": doc,
+                    "metadata": meta,
+                    "distance": max(0.0, 1.0 - float(cosine_sim))
+                }
 
     scored_candidates = []
     for item in candidates.values():
@@ -262,7 +318,9 @@ def retrieve_knowledge(query, top_k=TOP_K):
         keyword_score = bm25_scores.get(item["id"], 0.0)
 
         # Relevance filter: reject low-signal noise
-        if distance > MAX_DISTANCE and keyword_score < 0.2:
+        if not low_memory and distance > MAX_DISTANCE and keyword_score < 0.2:
+            continue
+        if low_memory and keyword_score < 0.15 and semantic_score < 0.15:
             continue
 
         rerank_score = _rerank_candidate(
@@ -274,7 +332,8 @@ def retrieve_knowledge(query, top_k=TOP_K):
             keyword_score=keyword_score
         )
 
-        if rerank_score < MIN_RELEVANCE_SCORE:
+        min_score = 0.12 if low_memory else MIN_RELEVANCE_SCORE
+        if rerank_score < min_score:
             continue
 
         scored_candidates.append({

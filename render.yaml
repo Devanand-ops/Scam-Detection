@@ -9,6 +9,8 @@ services:
     envVars:
       - key: ENVIRONMENT
         value: production
+      - key: LOW_MEMORY_MODE
+        value: "true"
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
