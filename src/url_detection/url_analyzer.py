@@ -2,6 +2,7 @@ import concurrent.futures
 import ipaddress
 import re
 import socket
+import requests
 import tldextract
 from urllib.parse import urlsplit, unquote
 
@@ -109,19 +110,51 @@ def _extract_domain_parts(domain):
     return "", domain.lower(), "", domain.lower()
 
 
-def _check_dns_exists(domain, timeout=1.5):
+def _check_dns_and_public_ips(domain, timeout=2.0):
+    """Resolve DNS safely and ensure all resolved IPs are globally routable."""
     def _resolve():
-        socket.getaddrinfo(domain, None)
-        return True
+        infos = socket.getaddrinfo(domain, None, type=socket.SOCK_STREAM)
+        ips = []
+        for info in infos:
+            ip_str = info[4][0]
+            ip_obj = ipaddress.ip_address(ip_str)
+            ips.append(ip_obj)
+        return ips
 
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-            future = pool.submit(_resolve)
-            return future.result(timeout=timeout)
+            ips = pool.submit(_resolve).result(timeout=timeout)
+            if not ips:
+                return False, False
+            all_public = all(ip.is_global for ip in ips)
+            return True, all_public
     except socket.gaierror:
-        return False
+        return False, False
     except Exception:
-        return None
+        return None, None
+
+
+def _check_site_reachable(url, timeout=3.0):
+    """Safely check if a public URL responds over HTTP/TLS without following redirects."""
+    session = requests.Session()
+    session.trust_env = False
+    try:
+        resp = session.head(
+            url,
+            timeout=timeout,
+            allow_redirects=False,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; ScamShield/1.0)"}
+        )
+        resp.close()
+        return True, None
+    except requests.exceptions.SSLError:
+        return False, "SSL/TLS certificate verification failed (unsafe or fake HTTPS)"
+    except requests.exceptions.Timeout:
+        return False, "Website connection timed out (not reachable)"
+    except requests.exceptions.RequestException:
+        return False, "Website is not reachable"
+    finally:
+        session.close()
 
 
 def _detect_brand_impersonation_or_typo(domain_part, subdomain):
@@ -134,12 +167,12 @@ def _detect_brand_impersonation_or_typo(domain_part, subdomain):
 
     for brand in BRAND_NAMES:
         if brand in domain_part and domain_part != brand:
-            score += 30
+            score += 45
             reasons.append(f"Possible brand impersonation: {brand}")
             continue
 
         if brand in subdomain:
-            score += 25
+            score += 35
             reasons.append(f"Brand name used in subdomain: {brand}")
             continue
 
@@ -152,7 +185,7 @@ def _detect_brand_impersonation_or_typo(domain_part, subdomain):
             if brand in (normalized, normalized_i) or (
                 len(brand) >= 4 and (brand in normalized or brand in normalized_i)
             ):
-                score += 35
+                score += 50
                 reasons.append(
                     f"Lookalike or homoglyph domain impersonating '{brand}' ({tok})"
                 )
@@ -163,7 +196,7 @@ def _detect_brand_impersonation_or_typo(domain_part, subdomain):
                 if _edit_distance(tok, brand) <= 1 or (
                     len(brand) >= 6 and _edit_distance(tok, brand) <= 2
                 ):
-                    score += 30
+                    score += 50
                     reasons.append(
                         f"Possible typosquatted domain resembling '{brand}' ({tok})"
                     )
@@ -326,15 +359,26 @@ def analyze_url(url, check_dns=True):
         risk_score += 25
         reasons.append("URL points to a potentially dangerous executable/package")
 
-    # 13. Safe DNS existence check (no HTTP fetch)
+    # 13. Safe DNS & HTTP/TLS reachability check (SSRF-safe: public IPs only, no redirects)
     domain_exists = None
+    site_reachable = None
     if check_dns and not is_ip and suffix not in RESERVED_TEST_TLDS:
-        domain_exists = _check_dns_exists(domain)
+        domain_exists, all_public = _check_dns_and_public_ips(domain)
         if domain_exists is False:
-            risk_score += 25
+            site_reachable = False
+            risk_score += 55
             reasons.append(
-                "Domain does not resolve in DNS (may be fake, mistyped, or inactive)"
+                "Domain does not resolve in DNS (fake, mistyped, or non-existent website)"
             )
+        elif domain_exists is True and all_public is True:
+            site_reachable, reach_reason = _check_site_reachable(normalized)
+            if site_reachable is False:
+                risk_score += 30
+                reasons.append(reach_reason or "Website is not reachable")
+        elif domain_exists is True and all_public is False:
+            site_reachable = False
+            risk_score += 50
+            reasons.append("Domain resolves to a non-public IP address")
 
     risk_score = min(risk_score, 100)
 
@@ -350,6 +394,7 @@ def analyze_url(url, check_dns=True):
         "domain": domain,
         "registered_domain": registered_domain,
         "domain_exists": domain_exists,
+        "site_reachable": site_reachable,
         "status": status,
         "risk_score": risk_score,
         "reasons": reasons

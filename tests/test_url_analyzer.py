@@ -54,8 +54,21 @@ def test_incorrect_malformed_urls():
 def test_nonexistent_dns_fake_domain():
     fake = analyze_url("https://fake-nonexistent-domain-xyz987654.com", check_dns=True)
     assert fake["domain_exists"] is False
-    assert fake["risk_score"] >= 25
+    assert fake["site_reachable"] is False
+    assert fake["risk_score"] >= 50
+    assert fake["status"] == "Suspicious"
     assert any("DNS" in r for r in fake["reasons"])
+
+
+def test_amazon_vs_amason_fake_unreachable():
+    real_site = analyze_url("https://www.amazon.com/", check_dns=True)
+    assert real_site["status"] == "No obvious warning signs"
+    assert real_site["risk_score"] == 0
+
+    fake_site = analyze_url("https://www.amason.com/", check_dns=True)
+    assert fake_site["risk_score"] >= 70
+    assert fake_site["status"] == "Suspicious"
+    assert fake_site["site_reachable"] is False
 
 
 if __name__ == "__main__":
@@ -65,5 +78,6 @@ if __name__ == "__main__":
     test_typosquatted_and_brand_impersonation_urls()
     test_incorrect_malformed_urls()
     test_nonexistent_dns_fake_domain()
+    test_amazon_vs_amason_fake_unreachable()
 
     print("All URL detection tests passed!")
