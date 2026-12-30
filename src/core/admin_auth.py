@@ -4,9 +4,14 @@ import hashlib
 import hmac
 import json
 import os
+from pathlib import Path
 import secrets
 from threading import Lock
 import time
+from dotenv import load_dotenv
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env", override=False)
 
 
 TOKEN_TTL_SECONDS = 7200
