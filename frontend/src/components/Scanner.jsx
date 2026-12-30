@@ -15,6 +15,7 @@ import BackendStatus from "./BackendStatus";
 
 import {
   detectScam,
+  detectScamFromQr,
   getApiError
 } from "../services/api";
 
@@ -43,6 +44,12 @@ const scannerDetails = {
     title: "Text Scanner",
     description:
       "Detect potential scams in general text messages."
+  },
+
+  qr: {
+    title: "QR Code URL Scanner",
+    description:
+      "Upload a QR code image to extract its embedded URL and scan it for phishing or fraud."
   }
 
 };
@@ -118,10 +125,15 @@ function Scanner() {
 
     try {
 
-      const response = await detectScam(
-        data,
-        controller.signal
-      );
+      const response = data?.input_type === "qr"
+        ? await detectScamFromQr(
+            data.file,
+            controller.signal
+          )
+        : await detectScam(
+            data,
+            controller.signal
+          );
 
       if (controllerRef.current !== controller) {
         return;

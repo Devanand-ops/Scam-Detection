@@ -8,7 +8,8 @@ import {
   TriangleAlert,
   ListChecks,
   Info,
-  ScanSearch
+  ScanSearch,
+  QrCode
 
 } from "lucide-react";
 
@@ -234,6 +235,45 @@ function ResultCard({ result }) {
 
           Traditional detection reported warning signs.
           Review the available evidence carefully.
+
+        </div>
+
+      )}
+
+
+      {/* QR code extracted URL */}
+
+      {result.qr_extraction && (
+
+        <div className="rounded-xl border border-sky-500/30
+                        bg-sky-500/10 p-5 space-y-2">
+
+          <div className="flex items-center gap-2 text-sky-300 font-semibold">
+
+            <QrCode size={20} />
+
+            <span>QR Code Embedded URL Extracted</span>
+
+          </div>
+
+          <p className="text-sm text-slate-200 break-all font-mono
+                        bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-2">
+
+            {result.qr_extraction.extracted_url}
+
+          </p>
+
+          <p className="text-xs text-slate-400">
+
+            Image: {result.qr_extraction.filename}
+            {result.qr_extraction.image_width && result.qr_extraction.image_height
+              ? ` (${result.qr_extraction.image_width}x${result.qr_extraction.image_height})`
+              : ""}
+            {result.qr_extraction.qr_count > 1
+              ? ` • ${result.qr_extraction.qr_count} QR codes detected`
+              : ""}
+
+          </p>
 
         </div>
 

@@ -1,12 +1,24 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ScanSearch,
   Trash2,
   AlertCircle,
   ShieldCheck,
-  LoaderCircle
+  LoaderCircle,
+  Upload,
+  QrCode
 } from "lucide-react";
+
+const MAX_QR_IMAGE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "image/bmp"
+]);
+const ALLOWED_IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|bmp)$/i;
 
 const inputClass = `w-full bg-slate-950
   border border-slate-700 rounded-xl
@@ -25,23 +37,62 @@ function ScannerForm({
   const [content, setContent] = useState("");
   const [sender, setSender] = useState("");
   const [subject, setSubject] = useState("");
+  const [qrFile, setQrFile] = useState(null);
+  const [qrPreview, setQrPreview] = useState("");
   const [error, setError] = useState("");
+  const fileInputRef = useRef(null);
 
   const placeholders = {
     url: "https://example.com",
     sms: "Paste your suspicious SMS here...",
     email: "Paste the email body here...",
-    text: "Paste your suspicious message here..."
+    text: "Paste your suspicious message here...",
+    qr: "Upload a QR code image"
   };
 
   const labels = {
     url: "Suspicious URL",
     sms: "SMS Message",
     email: "Email Body",
-    text: "Suspicious Message"
+    text: "Suspicious Message",
+    qr: "QR Code Image"
   };
 
+  function handleQrFileSelect(file) {
+    if (!file) return;
+
+    const isValidType =
+      ALLOWED_IMAGE_TYPES.has(file.type)
+      || ALLOWED_IMAGE_EXT_RE.test(file.name || "");
+
+    if (!isValidType) {
+      setError("Please upload a PNG, JPG, JPEG, WEBP, GIF, or BMP QR code image.");
+      return;
+    }
+
+    if (file.size > MAX_QR_IMAGE_BYTES) {
+      setError("QR code image size must not exceed 5 MB.");
+      return;
+    }
+
+    if (qrPreview) {
+      URL.revokeObjectURL(qrPreview);
+    }
+
+    setQrFile(file);
+    setQrPreview(URL.createObjectURL(file));
+    setError("");
+    onFormChange?.();
+  }
+
   function validateForm() {
+
+    if (activeTab === "qr") {
+      if (!qrFile) {
+        return "Please upload a QR code image.";
+      }
+      return "";
+    }
 
     if (!content.trim()) {
       return "Please enter suspicious content.";
@@ -110,16 +161,21 @@ function ScannerForm({
 
     setError("");
 
-    const requestData = {
-      input_type: activeTab,
-      content: content.trim(),
-      sender: activeTab === "email"
-        ? sender.trim() || null
-        : null,
-      subject: activeTab === "email"
-        ? subject.trim() || null
-        : null
-    };
+    const requestData = activeTab === "qr"
+      ? {
+          input_type: "qr",
+          file: qrFile
+        }
+      : {
+          input_type: activeTab,
+          content: content.trim(),
+          sender: activeTab === "email"
+            ? sender.trim() || null
+            : null,
+          subject: activeTab === "email"
+            ? subject.trim() || null
+            : null
+        };
 
     onAnalyse(requestData);
   }
@@ -131,6 +187,14 @@ function ScannerForm({
     setContent("");
     setSender("");
     setSubject("");
+    if (qrPreview) {
+      URL.revokeObjectURL(qrPreview);
+    }
+    setQrFile(null);
+    setQrPreview("");
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
     setError("");
 
     onFormChange?.();
@@ -215,7 +279,70 @@ function ScannerForm({
           {labels[activeTab]}
         </label>
 
-        {activeTab === "url" ? (
+        {activeTab === "qr" ? (
+
+          <div>
+
+            <input
+              ref={fileInputRef}
+              id="qr-upload"
+              type="file"
+              accept=".png,.jpg,.jpeg,.webp,.gif,.bmp,image/png,image/jpeg,image/webp,image/gif,image/bmp"
+              disabled={loading}
+              onChange={(e) => handleQrFileSelect(e.target.files?.[0])}
+              className="hidden"
+            />
+
+            <label
+              htmlFor="qr-upload"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (!loading) {
+                  handleQrFileSelect(e.dataTransfer.files?.[0]);
+                }
+              }}
+              className={`flex flex-col items-center justify-center gap-3
+                          rounded-xl border-2 border-dashed p-6 text-center
+                          cursor-pointer transition
+                          ${loading
+                            ? "opacity-50 cursor-not-allowed border-slate-800 bg-slate-950"
+                            : "border-slate-700 bg-slate-950 hover:border-sky-400"
+                          }`}
+            >
+
+              {qrPreview ? (
+                <div className="flex flex-col items-center gap-3">
+                  <img
+                    src={qrPreview}
+                    alt="Uploaded QR code preview"
+                    className="max-h-48 rounded-lg border border-slate-700 bg-white p-2"
+                  />
+                  <div className="flex items-center gap-2 text-sm text-sky-400">
+                    <QrCode size={16} />
+                    <span>{qrFile?.name}</span>
+                  </div>
+                  <span className="text-xs text-slate-400">
+                    Click or drop another image to replace
+                  </span>
+                </div>
+              ) : (
+                <>
+                  <Upload size={32} className="text-sky-400" />
+                  <p className="text-slate-200 font-medium">
+                    Click to upload or drag & drop a QR code image
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    PNG, JPG, JPEG, WEBP, GIF, or BMP (max 5 MB). Embedded URL will be scanned automatically.
+                  </p>
+                </>
+              )}
+
+            </label>
+
+          </div>
+
+        ) : activeTab === "url" ? (
 
           <input
             id="content"
@@ -270,7 +397,10 @@ function ScannerForm({
 
           <span className="text-sm text-slate-500">
 
-            {content.length}/10000 characters
+            {activeTab === "qr"
+              ? (qrFile ? `${(qrFile.size / 1024).toFixed(1)} KB` : "No QR image selected")
+              : `${content.length}/10000 characters`
+            }
 
           </span>
 

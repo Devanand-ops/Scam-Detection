@@ -43,6 +43,10 @@ from src.core.rate_limiter import (
     limiter,
     DETECTION_RATE_LIMIT
 )
+from src.qr_detection.qr_extractor import (
+    MAX_QR_IMAGE_BYTES,
+    extract_url_from_qr_image
+)
 
 
 router = APIRouter(
@@ -125,6 +129,51 @@ def detect(
         raise HTTPException(
             status_code=500,
             detail="Scam detection failed. Please try again."
+        )
+
+
+@router.post("/detect/qr")
+@limiter.limit(DETECTION_RATE_LIMIT)
+async def detect_qr_url(
+    request: Request,
+    file: UploadFile = File(...)
+):
+    try:
+        file_bytes = await file.read(MAX_QR_IMAGE_BYTES + 1)
+        qr_info = extract_url_from_qr_image(
+            file_bytes=file_bytes,
+            filename=file.filename or "qr-image.png"
+        )
+        extracted_url = validate_url(qr_info["extracted_url"])
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+    try:
+        from src.hybrid_detector import (
+            detect_hybrid_scam
+        )
+
+        started = time.perf_counter()
+        result = detect_hybrid_scam(
+            input_type="url",
+            content=extracted_url
+        )
+        elapsed_ms = (time.perf_counter() - started) * 1000.0
+        result["qr_extraction"] = qr_info
+        record_scan_event("qr", result, elapsed_ms)
+
+        return result
+    except Exception as error:
+        logger.error(
+            "QR URL detection failed: %s",
+            type(error).__name__
+        )
+        raise HTTPException(
+            status_code=500,
+            detail="QR URL scam detection failed. Please try again."
         )
 
 

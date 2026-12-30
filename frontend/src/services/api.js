@@ -40,6 +40,27 @@ export async function detectScam(requestData, signal) {
 }
 
 
+export async function detectScamFromQr(file, signal) {
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await api.post(
+    "/api/detect/qr",
+    formData,
+    {
+      signal,
+      headers: {
+        "Content-Type": "multipart/form-data"
+      }
+    }
+  );
+
+  return response.data;
+
+}
+
+
 export async function adminLogin(credentials) {
 
   const response = await api.post(
