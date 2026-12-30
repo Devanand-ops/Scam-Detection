@@ -85,6 +85,28 @@ export async function adminLogout(token) {
 }
 
 
+export async function uploadAndTrainDataset(token, file, mode = "append") {
+
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("mode", mode);
+
+  const response = await api.post(
+    "/api/admin/dataset/train",
+    formData,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "multipart/form-data"
+      }
+    }
+  );
+
+  return response.data;
+
+}
+
+
 export function getApiError(error) {
 
   if (axios.isCancel(error)) {

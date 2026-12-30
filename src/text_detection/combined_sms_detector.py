@@ -1,4 +1,5 @@
 
+from src.core.model_manager import predict_with_custom_model
 from src.text_detection.sms_detector import detect_sms
 from src.text_detection.india_scam_rules import detect_indian_scam_signals
 
@@ -11,12 +12,16 @@ def detect_combined_sms(message):
     # Step 2: Indian scam rule analysis
     rule_result = detect_indian_scam_signals(message)
 
+    # Optional retrained TF-IDF + LogisticRegression model prediction
+    custom_result = predict_with_custom_model(message)
+
     # Handle model errors
     if model_result.get("status") in ["ERROR", "INVALID"]:
         return {
             "final_status": "REVIEW",
             "model_analysis": model_result,
-            "rule_analysis": rule_result
+            "rule_analysis": rule_result,
+            "custom_model_analysis": custom_result
         }
 
     matched_categories = rule_result.get(
@@ -25,7 +30,12 @@ def detect_combined_sms(message):
 
     if model_result.get("status") == "SKIPPED":
         rule_status = rule_result.get("status", "NO RULE MATCH")
-        if rule_status == "HIGH RISK" or len(matched_categories) >= 2:
+        custom_scam = (
+            custom_result
+            and custom_result.get("classification") == "scam"
+            and (custom_result.get("confidence") or 0) >= 75
+        )
+        if rule_status == "HIGH RISK" or len(matched_categories) >= 2 or custom_scam:
             final_status = "POTENTIAL SCAM"
         elif rule_status == "REVIEW" or len(matched_categories) == 1:
             final_status = "REVIEW REQUIRED"
@@ -36,6 +46,7 @@ def detect_combined_sms(message):
             "final_status": final_status,
             "model_analysis": model_result,
             "rule_analysis": rule_result,
+            "custom_model_analysis": custom_result,
             "matched_categories": matched_categories
         }
 
@@ -75,6 +86,7 @@ def detect_combined_sms(message):
         "final_status": final_status,
         "model_analysis": model_result,
         "rule_analysis": rule_result,
+        "custom_model_analysis": custom_result,
         "matched_categories": matched_categories
     }
 

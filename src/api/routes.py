@@ -7,8 +7,11 @@ import time
 
 from fastapi import (
     APIRouter,
+    File,
+    Form,
     HTTPException,
-    Request
+    Request,
+    UploadFile
 )
 
 from src.api.schemas import (
@@ -25,6 +28,11 @@ from src.core.admin_auth import (
 )
 
 from src.core.model_manager import get_model_cache_status
+from src.core.model_trainer import (
+    get_training_status,
+    parse_uploaded_dataset,
+    train_and_save_model
+)
 
 from src.core.security import (
     validate_content,
@@ -184,10 +192,45 @@ def admin_dashboard(request: Request):
             "rate_limit": DETECTION_RATE_LIMIT,
             "model_cache": get_model_cache_status()
         },
+        "model_training": get_training_status(),
         "evaluation_summary": eval_summary,
         "rag_summary": rag_summary,
         "recent_scans": get_recent_scans()
     }
+
+
+@router.post("/admin/dataset/train")
+async def admin_upload_and_train_dataset(
+    request: Request,
+    file: UploadFile = File(...),
+    mode: str = Form("append")
+):
+    _require_admin(request)
+
+    try:
+        file_bytes = await file.read()
+        parsed_df = parse_uploaded_dataset(file_bytes, filename=file.filename or "dataset.csv")
+        metadata = train_and_save_model(
+            parsed_df,
+            mode=mode,
+            source_filename=file.filename or "dataset.csv"
+        )
+        return {
+            "status": "TRAINED",
+            "message": f"Dataset loaded and model trained successfully ({metadata['total_dataset_rows']} total rows).",
+            "training": metadata
+        }
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+    except Exception as error:
+        logger.error("Admin dataset training failed: %s", type(error).__name__)
+        raise HTTPException(
+            status_code=500,
+            detail="Dataset training failed. Please check the file format and try again."
+        )
 
 
 @router.post("/admin/logout")

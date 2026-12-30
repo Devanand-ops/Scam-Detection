@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   Lock,
   X,
@@ -9,13 +9,17 @@ import {
   Activity,
   AlertCircle,
   Eye,
-  EyeOff
+  EyeOff,
+  Upload,
+  CheckCircle2,
+  Cpu
 } from "lucide-react";
 
 import {
   adminLogin,
   getAdminDashboard,
   adminLogout,
+  uploadAndTrainDataset,
   getApiError
 } from "../services/api";
 
@@ -31,6 +35,12 @@ function AdminModal({ isOpen, onClose }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [dashboard, setDashboard] = useState(null);
+
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [trainMode, setTrainMode] = useState("append");
+  const [training, setTraining] = useState(false);
+  const [trainingResult, setTrainingResult] = useState(null);
+  const fileInputRef = useRef(null);
 
   const loadDashboard = useCallback(async (activeToken) => {
     if (!activeToken) return;
@@ -107,6 +117,8 @@ function AdminModal({ isOpen, onClose }) {
     sessionStorage.removeItem(ADMIN_TOKEN_KEY);
     setToken("");
     setDashboard(null);
+    setSelectedFile(null);
+    setTrainingResult(null);
     setError("");
     if (activeToken) {
       try {
@@ -116,6 +128,50 @@ function AdminModal({ isOpen, onClose }) {
       }
     }
   }
+
+  function handleLoadClick() {
+    setError("");
+    fileInputRef.current?.click();
+  }
+
+  function handleFileSelected(event) {
+    const file = event.target.files?.[0] || null;
+    setSelectedFile(file);
+    setTrainingResult(null);
+    setError("");
+  }
+
+  async function handleDatasetSubmit(event) {
+    event.preventDefault();
+    if (!selectedFile) {
+      setError("Please click Load to select a dataset file (.csv, .tsv, or .txt) first.");
+      return;
+    }
+    setTraining(true);
+    setError("");
+    setTrainingResult(null);
+    try {
+      const res = await uploadAndTrainDataset(token, selectedFile, trainMode);
+      setTrainingResult(res);
+      setSelectedFile(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+      await loadDashboard(token);
+    } catch (err) {
+      if (err?.response?.status === 401) {
+        sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+        setToken("");
+        setDashboard(null);
+      }
+      setError(getApiError(err));
+    } finally {
+      setTraining(false);
+    }
+  }
+
+  const lastTraining =
+    trainingResult?.training || dashboard?.model_training?.last_training;
 
   return (
     <div
@@ -136,7 +192,7 @@ function AdminModal({ isOpen, onClose }) {
               </h2>
               <p className="text-sm text-slate-400">
                 {token
-                  ? "System telemetry, model status, and recent scan activity"
+                  ? "Load datasets, retrain the scam classifier, and view telemetry"
                   : "Sign in to access administrator tools"}
               </p>
             </div>
@@ -225,7 +281,7 @@ function AdminModal({ isOpen, onClose }) {
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  disabled={loading}
+                  disabled={loading || training}
                   onClick={() => loadDashboard(token)}
                   className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition"
                 >
@@ -243,6 +299,99 @@ function AdminModal({ isOpen, onClose }) {
               </div>
             </div>
 
+            {/* Dataset Load & Model Training */}
+            <form
+              onSubmit={handleDatasetSubmit}
+              className="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-4"
+            >
+              <div className="flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <h3 className="text-sm font-semibold text-white flex items-center gap-2">
+                    <Cpu size={16} className="text-sky-400" />
+                    Update Dataset &amp; Retrain Model
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Load a CSV, TSV, or TXT dataset (with message &amp; label columns) from your computer and train the classifier.
+                  </p>
+                </div>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".csv,.tsv,.txt"
+                  onChange={handleFileSelected}
+                  className="hidden"
+                />
+
+                <button
+                  type="button"
+                  disabled={training}
+                  onClick={handleLoadClick}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium transition disabled:opacity-50"
+                >
+                  <Upload size={16} />
+                  Load
+                </button>
+              </div>
+
+              {selectedFile && (
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-xs">
+                  <span className="text-slate-200 break-all">
+                    Selected: <strong className="text-sky-400">{selectedFile.name}</strong> ({Math.max(1, Math.round(selectedFile.size / 1024))} KB)
+                  </span>
+
+                  <select
+                    aria-label="Dataset update mode"
+                    value={trainMode}
+                    disabled={training}
+                    onChange={(e) => setTrainMode(e.target.value)}
+                    className="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200"
+                  >
+                    <option value="append">Append / Update Dataset</option>
+                    <option value="replace">Replace Existing Dataset</option>
+                  </select>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={training || !selectedFile}
+                className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {training ? "Training Model..." : "Submit & Train Model"}
+              </button>
+
+              {trainingResult && (
+                <div className="flex items-start gap-2.5 bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3 text-xs text-emerald-300">
+                  <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
+                  <span>{trainingResult.message}</span>
+                </div>
+              )}
+
+              {lastTraining && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-800 text-xs">
+                  <div>
+                    <span className="text-slate-400 block">Dataset Rows</span>
+                    <span className="text-white font-semibold">{lastTraining.total_dataset_rows}</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block">Model Accuracy</span>
+                    <span className="text-emerald-400 font-semibold">{lastTraining.metrics?.accuracy}%</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block">Precision / Recall</span>
+                    <span className="text-sky-400 font-semibold">
+                      {lastTraining.metrics?.precision}% / {lastTraining.metrics?.recall}%
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block">F1-Score</span>
+                    <span className="text-amber-400 font-semibold">{lastTraining.metrics?.f1_score}%</span>
+                  </div>
+                </div>
+              )}
+            </form>
+
             {dashboard && (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -259,10 +408,10 @@ function AdminModal({ isOpen, onClose }) {
                   <div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
                     <div className="flex items-center gap-2 text-slate-400 text-xs">
                       <Activity size={15} className="text-sky-400" />
-                      Rate Limit
+                      Dataset Samples
                     </div>
-                    <p className="text-lg font-bold text-white mt-2">
-                      {dashboard.system?.rate_limit || "30/minute"}
+                    <p className="text-2xl font-bold text-white mt-2">
+                      {dashboard.model_training?.dataset_rows ?? "N/A"}
                     </p>
                   </div>
 
