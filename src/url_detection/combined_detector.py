@@ -16,6 +16,15 @@ def detect_scam_url(url):
     # Layer 1: Rule-based detection
     rule_result = analyze_url(url)
 
+    if rule_result.get("status") == "Invalid":
+        return {
+            "url": url,
+            "status": "INVALID",
+            "final_status": "Invalid URL",
+            "risk_score": 0,
+            "rule_analysis": rule_result
+        }
+
     # Layer 2: Threat intelligence
     threat_result = check_urlhaus(url)
 

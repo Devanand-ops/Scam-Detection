@@ -31,7 +31,13 @@ TEST_CASES = [
 
     ("Empty URL", "", False),
 
-    ("Invalid URL", "not-a-url", False)
+    ("Invalid URL", "not-a-url", False),
+
+    ("Missing TLD URL", "https://fakewebsite", False),
+
+    ("Consecutive Dots URL", "https://google..com", False),
+
+    ("Numeric TLD URL", "https://google.123", False)
 
 ]
 

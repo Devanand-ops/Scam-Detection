@@ -22,7 +22,14 @@ def _parse_allowed_origins():
         if origin.strip()
     ]
     if os.getenv("ENVIRONMENT", "development").lower() != "production":
-        for dev_origin in ("http://localhost:5173", "http://127.0.0.1:5173"):
+        for dev_origin in (
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://localhost:5174",
+            "http://127.0.0.1:5174",
+            "http://localhost:4173",
+            "http://127.0.0.1:4173"
+        ):
             if dev_origin not in origins:
                 origins.append(dev_origin)
     return origins or ["http://localhost:5173", "http://127.0.0.1:5173"]

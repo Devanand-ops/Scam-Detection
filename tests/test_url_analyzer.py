@@ -30,9 +30,40 @@ def test_normal_url():
     assert result["status"] == "No obvious warning signs"
 
 
+def test_typosquatted_and_brand_impersonation_urls():
+    typo = analyze_url("https://g00gle-login-verify.com", check_dns=False)
+    assert typo["risk_score"] >= 50
+    assert typo["status"] == "Suspicious"
+
+    impersonation = analyze_url("http://sbi-kyc-verify-account.example/login", check_dns=False)
+    assert impersonation["risk_score"] >= 50
+    assert impersonation["status"] == "Suspicious"
+
+
+def test_incorrect_malformed_urls():
+    no_tld = analyze_url("https://notarealdomain", check_dns=False)
+    assert no_tld["status"] == "Invalid"
+
+    double_dot = analyze_url("https://google..com", check_dns=False)
+    assert double_dot["status"] == "Invalid"
+
+    bad_scheme = analyze_url("ftp://example.com", check_dns=False)
+    assert bad_scheme["status"] == "Invalid"
+
+
+def test_nonexistent_dns_fake_domain():
+    fake = analyze_url("https://fake-nonexistent-domain-xyz987654.com", check_dns=True)
+    assert fake["domain_exists"] is False
+    assert fake["risk_score"] >= 25
+    assert any("DNS" in r for r in fake["reasons"])
+
+
 if __name__ == "__main__":
     test_suspicious_url()
     test_empty_url()
     test_normal_url()
+    test_typosquatted_and_brand_impersonation_urls()
+    test_incorrect_malformed_urls()
+    test_nonexistent_dns_fake_domain()
 
     print("All URL detection tests passed!")

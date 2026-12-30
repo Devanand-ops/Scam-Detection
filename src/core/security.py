@@ -1,10 +1,12 @@
 
 import ipaddress
+import re
 from urllib.parse import urlsplit
 
 
 MAX_CONTENT_LENGTH = 10000
 MAX_URL_LENGTH = 4096
+DOMAIN_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 
 
 def validate_content(content):
@@ -24,6 +26,19 @@ def validate_content(content):
         raise ValueError("Invalid null character")
 
     return content
+
+
+def _validate_public_domain_syntax(hostname):
+    if len(hostname) > 253 or ".." in hostname or "." not in hostname:
+        raise ValueError("Incorrect URL: missing or invalid domain name")
+
+    labels = hostname.split(".")
+    if any(not label or not DOMAIN_LABEL_RE.match(label) for label in labels):
+        raise ValueError("Incorrect URL: invalid domain characters or format")
+
+    tld = labels[-1]
+    if tld.isdigit() or len(tld) < 2:
+        raise ValueError("Incorrect URL: invalid top-level domain")
 
 
 def validate_url(url):
@@ -62,6 +77,9 @@ def validate_url(url):
     if port not in (None, 80, 443):
         raise ValueError("Unsupported URL port")
 
+    if parsed.netloc.lower().startswith(("http://", "https://")) or parsed.path.lower().startswith("//"):
+        raise ValueError("Incorrect URL format")
+
     hostname = hostname.lower().rstrip(".")
 
     if hostname == "localhost":
@@ -78,7 +96,10 @@ def validate_url(url):
     except ValueError:
         address = None
 
-    if address is not None and not address.is_global:
-        raise ValueError("Non-public IP addresses are not allowed")
+    if address is not None:
+        if not address.is_global:
+            raise ValueError("Non-public IP addresses are not allowed")
+    else:
+        _validate_public_domain_syntax(hostname)
 
     return url

@@ -56,18 +56,38 @@ function ScannerForm({
       try {
 
         const url = new URL(content.trim());
+        const host = url.hostname.toLowerCase().replace(/\.$/, "");
+        const isIpv4 = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
+        const isIpv6 = host.startsWith("[") || host.includes(":");
+        const labels = host.split(".");
+        const labelPattern = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+        const tld = labels[labels.length - 1] || "";
 
         if (
           !["http:", "https:"].includes(url.protocol)
-          || !url.hostname
+          || !host
           || url.username
           || url.password
         ) {
           return "Enter a valid HTTP or HTTPS URL without credentials.";
         }
 
+        if (
+          !isIpv4
+          && !isIpv6
+          && (
+            host.includes("..")
+            || !host.includes(".")
+            || labels.some((label) => !labelPattern.test(label))
+            || /^\d+$/.test(tld)
+            || tld.length < 2
+          )
+        ) {
+          return "Incorrect URL: enter a valid domain name (e.g., https://example.com).";
+        }
+
       } catch {
-        return "Please enter a valid URL.";
+        return "Please enter a valid URL (e.g., https://example.com).";
       }
 
     }
