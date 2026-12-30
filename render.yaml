@@ -29,3 +29,9 @@ services:
         value: 30/minute
       - key: RATE_LIMIT_STORAGE_URI
         value: memory://
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true

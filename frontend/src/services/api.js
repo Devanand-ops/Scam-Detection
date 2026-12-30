@@ -40,6 +40,51 @@ export async function detectScam(requestData, signal) {
 }
 
 
+export async function adminLogin(credentials) {
+
+  const response = await api.post(
+    "/api/admin/login",
+    credentials
+  );
+
+  return response.data;
+
+}
+
+
+export async function getAdminDashboard(token) {
+
+  const response = await api.get(
+    "/api/admin/dashboard",
+    {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  return response.data;
+
+}
+
+
+export async function adminLogout(token) {
+
+  const response = await api.post(
+    "/api/admin/logout",
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+
+  return response.data;
+
+}
+
+
 export function getApiError(error) {
 
   if (axios.isCancel(error)) {
@@ -62,6 +107,9 @@ export function getApiError(error) {
     case 400:
       return error.response.data?.detail || "Invalid input. Please check your content.";
 
+    case 401:
+      return error.response.data?.detail || "Invalid credentials or session expired.";
+
     case 404:
       return "Detection API endpoint was not found.";
 
@@ -75,7 +123,7 @@ export function getApiError(error) {
       return "The detection engine encountered an internal error.";
 
     case 503:
-      return "The detection service is temporarily unavailable.";
+      return error.response.data?.detail || "The detection service is temporarily unavailable.";
 
     default:
       return "Analysis failed. Please try again.";

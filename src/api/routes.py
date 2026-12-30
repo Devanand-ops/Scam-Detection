@@ -1,5 +1,9 @@
 
+import json
 import logging
+import os
+from pathlib import Path
+import time
 
 from fastapi import (
     APIRouter,
@@ -7,7 +11,20 @@ from fastapi import (
     Request
 )
 
-from src.api.schemas import ScamDetectionRequest
+from src.api.schemas import (
+    AdminLoginRequest,
+    ScamDetectionRequest
+)
+
+from src.core.admin_auth import (
+    authenticate_admin,
+    get_recent_scans,
+    record_scan_event,
+    revoke_admin_token,
+    verify_admin_token
+)
+
+from src.core.model_manager import get_model_cache_status
 
 from src.core.security import (
     validate_content,
@@ -26,6 +43,26 @@ router = APIRouter(
 )
 
 logger = logging.getLogger(__name__)
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _extract_bearer_token(request: Request):
+    auth_header = request.headers.get("Authorization", "")
+    if not auth_header.startswith("Bearer "):
+        return None
+    return auth_header[7:].strip()
+
+
+def _require_admin(request: Request):
+    token = _extract_bearer_token(request)
+    payload = verify_admin_token(token)
+    if not payload:
+        raise HTTPException(
+            status_code=401,
+            detail="Admin authentication required."
+        )
+    return token, payload
 
 
 @router.post("/detect")
@@ -58,12 +95,15 @@ def detect(
             detect_hybrid_scam
         )
 
+        started = time.perf_counter()
         result = detect_hybrid_scam(
             input_type=payload.input_type,
             content=content,
             sender=payload.sender,
             subject=payload.subject
         )
+        elapsed_ms = (time.perf_counter() - started) * 1000.0
+        record_scan_event(payload.input_type, result, elapsed_ms)
 
         return result
 
@@ -78,3 +118,81 @@ def detect(
             status_code=500,
             detail="Scam detection failed. Please try again."
         )
+
+
+@router.post("/admin/login")
+@limiter.limit("10/minute")
+def admin_login(
+    request: Request,
+    payload: AdminLoginRequest
+):
+    try:
+        session = authenticate_admin(payload.username, payload.password)
+    except RuntimeError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error)
+        )
+
+    if not session:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid admin username or password."
+        )
+
+    return session
+
+
+@router.get("/admin/dashboard")
+def admin_dashboard(request: Request):
+    _, payload = _require_admin(request)
+
+    kb_chunks = None
+    try:
+        from src.rag.knowledge_base import collection
+        kb_chunks = collection.count()
+    except Exception:
+        kb_chunks = None
+
+    eval_summary = None
+    overall_path = PROJECT_ROOT / "reports" / "overall_evaluation_report.json"
+    if overall_path.exists():
+        try:
+            eval_summary = json.loads(overall_path.read_text(encoding="utf-8")).get("overall_results")
+        except Exception:
+            eval_summary = None
+
+    rag_summary = None
+    rag_path = PROJECT_ROOT / "reports" / "rag_evaluation_report.json"
+    if rag_path.exists():
+        try:
+            rag_summary = json.loads(rag_path.read_text(encoding="utf-8")).get("summary")
+        except Exception:
+            rag_summary = None
+
+    low_memory = (
+        os.getenv("LOW_MEMORY_MODE")
+        or os.getenv("RENDER", "false")
+    ).lower() == "true"
+
+    return {
+        "admin_user": payload.get("sub"),
+        "system": {
+            "environment": os.getenv("ENVIRONMENT", "development"),
+            "low_memory_mode": low_memory,
+            "knowledge_base_chunks": kb_chunks,
+            "rate_limit": DETECTION_RATE_LIMIT,
+            "model_cache": get_model_cache_status()
+        },
+        "evaluation_summary": eval_summary,
+        "rag_summary": rag_summary,
+        "recent_scans": get_recent_scans()
+    }
+
+
+@router.post("/admin/logout")
+def admin_logout(request: Request):
+    token = _extract_bearer_token(request)
+    if token:
+        revoke_admin_token(token)
+    return {"status": "signed_out"}

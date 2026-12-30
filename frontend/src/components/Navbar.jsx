@@ -1,8 +1,8 @@
 
 import { useState } from "react";
-import { ShieldCheck, Menu, X } from "lucide-react";
+import { ShieldCheck, Menu, X, Lock } from "lucide-react";
 
-function Navbar() {
+function Navbar({ onAdminClick }) {
 
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -48,6 +48,18 @@ function Navbar() {
             </a>
           ))}
 
+          <button
+            type="button"
+            onClick={onAdminClick}
+            className="inline-flex items-center gap-2 px-4 py-2
+                       rounded-xl bg-slate-900 border border-slate-700
+                       text-slate-200 hover:border-sky-400 hover:text-sky-400
+                       text-sm font-medium transition"
+          >
+            <Lock size={15} />
+            Admin
+          </button>
+
         </div>
 
         {/* Mobile Menu Button */}
@@ -79,6 +91,21 @@ function Navbar() {
               {link.name}
             </a>
           ))}
+
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onAdminClick?.();
+            }}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5
+                       rounded-xl bg-slate-900 border border-slate-700
+                       text-slate-200 hover:border-sky-400 hover:text-sky-400
+                       text-sm font-medium transition w-fit"
+          >
+            <Lock size={15} />
+            Admin
+          </button>
 
         </div>
       )}
