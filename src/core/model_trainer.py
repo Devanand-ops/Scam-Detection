@@ -222,6 +222,14 @@ def train_and_save_model(uploaded_df, mode="append", source_filename="uploaded_d
     full_df.to_csv(DATASET_PATH, index=False, encoding="utf-8")
     joblib.dump(pipeline, MODEL_PATH)
 
+    # Convert uploaded dataset records into vectors and store them in ChromaDB
+    from src.rag.knowledge_base import index_uploaded_dataset_vectors
+    vector_report = index_uploaded_dataset_vectors(
+        records=uploaded_df.to_dict(orient="records"),
+        source_filename=source_filename,
+        mode=mode_normalized
+    )
+
     metadata = {
         "trained_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "mode": mode_normalized,
@@ -237,6 +245,7 @@ def train_and_save_model(uploaded_df, mode="append", source_filename="uploaded_d
             "recall": round(float(recall_score(y_test, y_pred, pos_label="scam", zero_division=0)) * 100, 2),
             "f1_score": round(float(f1_score(y_test, y_pred, pos_label="scam", zero_division=0)) * 100, 2)
         },
+        "vector_store": vector_report,
         "model_path": (
             str(MODEL_PATH.relative_to(PROJECT_ROOT)).replace("\\", "/")
             if MODEL_PATH.is_relative_to(PROJECT_ROOT)

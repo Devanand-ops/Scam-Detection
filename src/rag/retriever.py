@@ -8,6 +8,7 @@ from collections import Counter
 
 from src.rag.knowledge_base import (
     collection,
+    uploaded_collection,
     ensure_knowledge_base_loaded
 )
 
@@ -214,9 +215,18 @@ def retrieve_knowledge(query, top_k=TOP_K):
         include=["documents", "metadatas"]
     )
 
-    all_ids = all_records.get("ids") or []
-    all_docs = all_records.get("documents") or []
-    all_metas = all_records.get("metadatas") or []
+    all_ids = list(all_records.get("ids") or [])
+    all_docs = list(all_records.get("documents") or [])
+    all_metas = list(all_records.get("metadatas") or [])
+
+    uploaded_count = uploaded_collection.count()
+    if uploaded_count > 0:
+        up_records = uploaded_collection.get(
+            include=["documents", "metadatas"]
+        )
+        all_ids.extend(up_records.get("ids") or [])
+        all_docs.extend(up_records.get("documents") or [])
+        all_metas.extend(up_records.get("metadatas") or [])
 
     query_tokens = _tokenize(query, expand_synonyms=True)
     query_bigrams = _bigrams(_tokenize(query, expand_synonyms=False))
@@ -258,30 +268,37 @@ def retrieve_knowledge(query, top_k=TOP_K):
             normalize_embeddings=True
         ).tolist()
 
-        semantic_results = collection.query(
-            query_embeddings=query_embedding,
-            n_results=candidate_count,
-            include=[
-                "documents",
-                "metadatas",
-                "distances"
-            ]
-        )
+        collections_to_query = [(collection, candidate_count)]
+        if uploaded_count > 0:
+            collections_to_query.append(
+                (uploaded_collection, min(candidate_count, uploaded_count))
+            )
 
-        sem_ids = (semantic_results.get("ids") or [[]])[0]
-        sem_docs = (semantic_results.get("documents") or [[]])[0]
-        sem_metas = (semantic_results.get("metadatas") or [[]])[0]
-        sem_dists = (semantic_results.get("distances") or [[]])[0]
+        for target_col, n_res in collections_to_query:
+            semantic_results = target_col.query(
+                query_embeddings=query_embedding,
+                n_results=n_res,
+                include=[
+                    "documents",
+                    "metadatas",
+                    "distances"
+                ]
+            )
 
-        for doc_id, doc, meta, dist in zip(sem_ids, sem_docs, sem_metas, sem_dists):
-            if not doc:
-                continue
-            candidates[doc_id] = {
-                "id": doc_id,
-                "content": doc,
-                "metadata": meta or {},
-                "distance": float(dist)
-            }
+            sem_ids = (semantic_results.get("ids") or [[]])[0]
+            sem_docs = (semantic_results.get("documents") or [[]])[0]
+            sem_metas = (semantic_results.get("metadatas") or [[]])[0]
+            sem_dists = (semantic_results.get("distances") or [[]])[0]
+
+            for doc_id, doc, meta, dist in zip(sem_ids, sem_docs, sem_metas, sem_dists):
+                if not doc:
+                    continue
+                candidates[doc_id] = {
+                    "id": doc_id,
+                    "content": doc,
+                    "metadata": meta or {},
+                    "distance": float(dist)
+                }
 
         top_keyword_ids = sorted(
             bm25_scores.keys(),

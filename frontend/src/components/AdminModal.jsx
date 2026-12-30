@@ -311,7 +311,7 @@ function AdminModal({ isOpen, onClose }) {
                     Update Dataset &amp; Retrain Model
                   </h3>
                   <p className="text-xs text-slate-400 mt-1">
-                    Load a CSV, TSV, or TXT dataset (with message &amp; label columns) from your computer and train the classifier.
+                    Load a CSV, TSV, or TXT dataset from your computer to vectorize into ChromaDB, update the dataset, and retrain the classifier.
                   </p>
                 </div>
 
@@ -369,10 +369,16 @@ function AdminModal({ isOpen, onClose }) {
               )}
 
               {lastTraining && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-800 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2 border-t border-slate-800 text-xs">
                   <div>
                     <span className="text-slate-400 block">Dataset Rows</span>
                     <span className="text-white font-semibold">{lastTraining.total_dataset_rows}</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block">ChromaDB Vectors</span>
+                    <span className="text-purple-400 font-semibold">
+                      {lastTraining.vector_store?.chunks_indexed ?? 0} indexed
+                    </span>
                   </div>
                   <div>
                     <span className="text-slate-400 block">Model Accuracy</span>
@@ -398,10 +404,13 @@ function AdminModal({ isOpen, onClose }) {
                   <div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
                     <div className="flex items-center gap-2 text-slate-400 text-xs">
                       <Database size={15} className="text-sky-400" />
-                      Knowledge Chunks
+                      ChromaDB Vectors
                     </div>
                     <p className="text-2xl font-bold text-white mt-2">
-                      {dashboard.system?.knowledge_base_chunks ?? "N/A"}
+                      {(dashboard.system?.knowledge_base_chunks ?? 0) + (dashboard.system?.uploaded_vector_chunks ?? 0)}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-1">
+                      KB: {dashboard.system?.knowledge_base_chunks ?? 0} | Uploaded: {dashboard.system?.uploaded_vector_chunks ?? 0}
                     </p>
                   </div>
 

@@ -4,10 +4,12 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+import chromadb
 from fastapi.testclient import TestClient
 
 from src.api.main import app
 from src.core import model_trainer
+from src.rag import knowledge_base, retriever
 
 
 class TestAdminAuth(unittest.TestCase):
@@ -97,10 +99,15 @@ class TestAdminAuth(unittest.TestCase):
         ]
         csv_bytes = ("\n".join(csv_rows) + "\n").encode("utf-8")
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             tmp_path = Path(tmp)
             proc_dir = tmp_path / "processed"
             models_dir = tmp_path / "models"
+            temp_client = chromadb.EphemeralClient()
+            temp_uploaded_col = temp_client.get_or_create_collection(
+                name="test_uploaded_scam_dataset",
+                metadata={"hnsw:space": "cosine"}
+            )
             with (
                 patch.object(model_trainer, "PROCESSED_DIR", proc_dir),
                 patch.object(model_trainer, "MODELS_DIR", models_dir),
@@ -109,7 +116,9 @@ class TestAdminAuth(unittest.TestCase):
                 patch.object(model_trainer, "DATASET_PATH", proc_dir / "scam_dataset.csv"),
                 patch.object(model_trainer, "MODEL_PATH", models_dir / "scam_detector.pkl"),
                 patch.object(model_trainer, "METADATA_PATH", models_dir / "training_metadata.json"),
-                patch("src.core.model_manager.CUSTOM_MODEL_PATH", models_dir / "scam_detector.pkl")
+                patch("src.core.model_manager.CUSTOM_MODEL_PATH", models_dir / "scam_detector.pkl"),
+                patch.object(knowledge_base, "uploaded_collection", temp_uploaded_col),
+                patch.object(retriever, "uploaded_collection", temp_uploaded_col)
             ):
                 resp = self.client.post(
                     "/api/admin/dataset/train",
@@ -121,9 +130,22 @@ class TestAdminAuth(unittest.TestCase):
                 data = resp.json()
                 self.assertEqual(data["status"], "TRAINED")
                 self.assertEqual(data["training"]["total_dataset_rows"], 10)
+                self.assertEqual(data["training"]["vector_store"]["chunks_indexed"], 10)
+                self.assertEqual(temp_uploaded_col.count(), 10)
                 self.assertTrue((models_dir / "scam_detector.pkl").exists())
                 self.assertTrue((proc_dir / "train.csv").exists())
                 self.assertIn("accuracy", data["training"]["metrics"])
+
+                retrieved = retriever.retrieve_knowledge(
+                    "Install AnyDesk and share access code for refund",
+                    top_k=3
+                )
+                self.assertTrue(
+                    any(doc["source"] == "update.csv" for doc in retrieved),
+                    f"Expected uploaded vector in retrieved results, got: {retrieved}"
+                )
+                del temp_uploaded_col
+                del temp_client
 
 
 if __name__ == "__main__":

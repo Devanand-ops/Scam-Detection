@@ -156,11 +156,14 @@ def admin_dashboard(request: Request):
     _, payload = _require_admin(request)
 
     kb_chunks = None
+    uploaded_vector_chunks = 0
     try:
-        from src.rag.knowledge_base import collection
+        from src.rag.knowledge_base import collection, uploaded_collection
         kb_chunks = collection.count()
+        uploaded_vector_chunks = uploaded_collection.count()
     except Exception:
         kb_chunks = None
+        uploaded_vector_chunks = 0
 
     eval_summary = None
     overall_path = PROJECT_ROOT / "reports" / "overall_evaluation_report.json"
@@ -189,6 +192,7 @@ def admin_dashboard(request: Request):
             "environment": os.getenv("ENVIRONMENT", "development"),
             "low_memory_mode": low_memory,
             "knowledge_base_chunks": kb_chunks,
+            "uploaded_vector_chunks": uploaded_vector_chunks,
             "rate_limit": DETECTION_RATE_LIMIT,
             "model_cache": get_model_cache_status()
         },
@@ -217,7 +221,10 @@ async def admin_upload_and_train_dataset(
         )
         return {
             "status": "TRAINED",
-            "message": f"Dataset loaded and model trained successfully ({metadata['total_dataset_rows']} total rows).",
+            "message": (
+                f"Dataset loaded, {metadata['vector_store']['chunks_indexed']} vectors stored in ChromaDB, "
+                f"and model trained ({metadata['total_dataset_rows']} total rows)."
+            ),
             "training": metadata
         }
     except ValueError as error:

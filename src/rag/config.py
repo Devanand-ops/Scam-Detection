@@ -15,6 +15,8 @@ DATABASE_FOLDER = Path(
 
 COLLECTION_NAME = "scam_knowledge_v2"
 
+UPLOADED_COLLECTION_NAME = "uploaded_scam_dataset"
+
 CHUNK_SIZE = 85
 
 CHUNK_OVERLAP = 15
