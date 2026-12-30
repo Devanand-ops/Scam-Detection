@@ -3,6 +3,7 @@ import json
 import logging
 from src.core.risk_engine import assess_risk
 from src.core.assessment_validator import validate_assessment
+from src.core.highlight_explainer import build_highlighted_evidence
 from src.text_detection.context_analyzer import analyze_context
 
 logger = logging.getLogger(__name__)
@@ -194,6 +195,15 @@ def detect_hybrid_scam(
             analysis_complete=False
         )
 
+        highlighted_evidence = build_highlighted_evidence(
+            input_type=input_type,
+            content=content,
+            subject=subject,
+            contextual_evidence=contextual_evidence,
+            traditional_result=traditional_result,
+            final_assessment=degraded_final
+        )
+
         return {
             "status": "PARTIAL",
             "degraded_mode": True,
@@ -201,6 +211,7 @@ def detect_hybrid_scam(
             "input_type": input_type,
             "traditional_detection": traditional_result,
             "contextual_evidence": contextual_evidence,
+            "highlighted_evidence": highlighted_evidence,
             "final_assessment": degraded_final,
             "token_usage": (
                 rag_result.get("token_usage")
@@ -227,6 +238,15 @@ def detect_hybrid_scam(
     if not validation["valid"]:
         logger.warning("Assessment validation issues: %s", validation["errors"])
 
+    highlighted_evidence = build_highlighted_evidence(
+        input_type=input_type,
+        content=content,
+        subject=subject,
+        contextual_evidence=contextual_evidence,
+        traditional_result=traditional_result,
+        final_assessment=final_assessment
+    )
+
     return {
 
         "status": (
@@ -240,6 +260,8 @@ def detect_hybrid_scam(
         "traditional_detection": traditional_result,
 
         "contextual_evidence": contextual_evidence,
+
+        "highlighted_evidence": highlighted_evidence,
 
         "final_assessment": final_assessment,
 

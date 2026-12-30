@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import RiskIndicator from "./RiskIndicator";
+import HighlightedAnalysis from "./HighlightedAnalysis";
 import AnalysisSection from "./AnalysisSection";
 import DetectionEvidence from "./DetectionEvidence";
 import RAGSources from "./RAGSources";
@@ -237,6 +238,13 @@ function ResultCard({ result }) {
         </div>
 
       )}
+
+
+      {/* Suspicious words & classification contribution */}
+
+      <HighlightedAnalysis
+        highlightedEvidence={result.highlighted_evidence}
+      />
 
 
       {/* AI explanation */}
