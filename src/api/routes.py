@@ -43,6 +43,7 @@ from src.core.rate_limiter import (
     limiter,
     DETECTION_RATE_LIMIT
 )
+from src.ocr.ocr_extractor import extract_text_from_image
 
 
 router = APIRouter(
@@ -125,6 +126,65 @@ def detect(
         raise HTTPException(
             status_code=500,
             detail="Scam detection failed. Please try again."
+        )
+
+
+@router.post("/detect/image")
+@limiter.limit(DETECTION_RATE_LIMIT)
+async def detect_from_image(
+    request: Request,
+    file: UploadFile = File(...),
+    input_type: str = Form("sms")
+):
+    scan_mode = str(input_type or "sms").strip().lower()
+    if scan_mode not in {"sms", "email", "text"}:
+        raise HTTPException(
+            status_code=400,
+            detail="Screenshot analysis mode must be 'sms', 'email', or 'text'."
+        )
+
+    try:
+        image_bytes = await file.read()
+        ocr_result = extract_text_from_image(
+            image_bytes,
+            filename=file.filename or "screenshot.png"
+        )
+        extracted_text = validate_content(ocr_result["extracted_text"][:10000])
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+    except RuntimeError as error:
+        logger.error("OCR engine unavailable: %s", error)
+        raise HTTPException(
+            status_code=503,
+            detail=str(error)
+        )
+
+    try:
+        from src.hybrid_detector import detect_hybrid_scam
+
+        started = time.perf_counter()
+        result = detect_hybrid_scam(
+            input_type=scan_mode,
+            content=extracted_text
+        )
+        elapsed_ms = (time.perf_counter() - started) * 1000.0
+        result["ocr_extraction"] = {
+            "extracted_text": extracted_text,
+            "ocr_engine": ocr_result["ocr_engine"],
+            "filename": ocr_result["filename"],
+            "image_width": ocr_result["image_width"],
+            "image_height": ocr_result["image_height"]
+        }
+        record_scan_event(f"image:{scan_mode}", result, elapsed_ms)
+        return result
+    except Exception as error:
+        logger.error("Screenshot scam detection failed: %s", type(error).__name__)
+        raise HTTPException(
+            status_code=500,
+            detail="Screenshot scam detection failed. Please try again."
         )
 
 
