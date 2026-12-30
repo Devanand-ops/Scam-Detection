@@ -1,13 +1,11 @@
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import {
   ScanSearch,
   Trash2,
   AlertCircle,
   ShieldCheck,
-  LoaderCircle,
-  Upload,
-  Image as ImageIcon
+  LoaderCircle
 } from "lucide-react";
 
 const inputClass = `w-full bg-slate-950
@@ -27,11 +25,7 @@ function ScannerForm({
   const [content, setContent] = useState("");
   const [sender, setSender] = useState("");
   const [subject, setSubject] = useState("");
-  const [imageFile, setImageFile] = useState(null);
-  const [imagePreview, setImagePreview] = useState("");
-  const [ocrMode, setOcrMode] = useState("sms");
   const [error, setError] = useState("");
-  const fileInputRef = useRef(null);
 
   const placeholders = {
     url: "https://example.com",
@@ -48,16 +42,6 @@ function ScannerForm({
   };
 
   function validateForm() {
-
-    if (activeTab === "image") {
-      if (!imageFile) {
-        return "Please upload a screenshot image (PNG, JPG, WEBP, or BMP).";
-      }
-      if (imageFile.size > 10 * 1024 * 1024) {
-        return "Image file cannot exceed 10 MB.";
-      }
-      return "";
-    }
 
     if (!content.trim()) {
       return "Please enter suspicious content.";
@@ -126,15 +110,6 @@ function ScannerForm({
 
     setError("");
 
-    if (activeTab === "image") {
-      onAnalyse({
-        input_type: "image",
-        file: imageFile,
-        ocrMode
-      });
-      return;
-    }
-
     const requestData = {
       input_type: activeTab,
       content: content.trim(),
@@ -149,17 +124,6 @@ function ScannerForm({
     onAnalyse(requestData);
   }
 
-  function handleImageSelected(file) {
-    if (!file) return;
-    if (imagePreview) {
-      URL.revokeObjectURL(imagePreview);
-    }
-    setImageFile(file);
-    setImagePreview(URL.createObjectURL(file));
-    setError("");
-    onFormChange?.();
-  }
-
   function handleClear() {
 
     if (loading) return;
@@ -167,14 +131,6 @@ function ScannerForm({
     setContent("");
     setSender("");
     setSubject("");
-    setImageFile(null);
-    if (imagePreview) {
-      URL.revokeObjectURL(imagePreview);
-    }
-    setImagePreview("");
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
     setError("");
 
     onFormChange?.();
@@ -250,124 +206,6 @@ function ScannerForm({
 
       {/* Main content input */}
 
-      {activeTab === "image" ? (
-
-        <div className="space-y-4">
-
-          <div>
-
-            <label
-              htmlFor="ocr-mode"
-              className="block text-slate-300 mb-2"
-            >
-              Screenshot Content Type
-            </label>
-
-            <select
-              id="ocr-mode"
-              value={ocrMode}
-              disabled={loading}
-              onChange={(e) => {
-                setOcrMode(e.target.value);
-                onFormChange?.();
-              }}
-              className={inputClass}
-            >
-              <option value="sms">SMS / Chat Screenshot</option>
-              <option value="email">Email Screenshot</option>
-              <option value="text">General Text / Notice Screenshot</option>
-            </select>
-
-          </div>
-
-          <div>
-
-            <span className="block text-slate-300 mb-2">
-              Upload Screenshot Image
-            </span>
-
-            <input
-              ref={fileInputRef}
-              id="screenshot-file"
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/bmp"
-              disabled={loading}
-              onChange={(e) => handleImageSelected(e.target.files?.[0] || null)}
-              className="hidden"
-            />
-
-            <div
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                if (!loading) {
-                  handleImageSelected(e.dataTransfer.files?.[0] || null);
-                }
-              }}
-              onClick={() => {
-                if (!loading) fileInputRef.current?.click();
-              }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if ((e.key === "Enter" || e.key === " ") && !loading) {
-                  e.preventDefault();
-                  fileInputRef.current?.click();
-                }
-              }}
-              className="cursor-pointer bg-slate-950 border-2 border-dashed border-slate-700 hover:border-sky-400 rounded-2xl p-6 text-center transition"
-            >
-              {imagePreview ? (
-                <div className="space-y-3">
-                  <img
-                    src={imagePreview}
-                    alt="Uploaded screenshot preview"
-                    className="max-h-64 mx-auto rounded-xl border border-slate-800 object-contain"
-                  />
-                  <p className="text-sm text-sky-400 font-medium break-all">
-                    {imageFile?.name} ({Math.max(1, Math.round((imageFile?.size || 0) / 1024))} KB)
-                  </p>
-                  <p className="text-xs text-slate-400">
-                    Click or drop another screenshot to replace
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-3 py-4">
-                  <div className="bg-sky-500/10 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto">
-                    <ImageIcon size={28} className="text-sky-400" />
-                  </div>
-                  <p className="text-white font-medium">
-                    Click to upload or drag &amp; drop a screenshot
-                  </p>
-                  <p className="text-xs text-slate-400">
-                    Supports PNG, JPG, WEBP, or BMP up to 10 MB (OCR extracts the text automatically)
-                  </p>
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 text-sky-400 text-xs font-medium">
-                    <Upload size={14} />
-                    Choose Screenshot
-                  </span>
-                </div>
-              )}
-            </div>
-
-          </div>
-
-          <div className="flex justify-start mt-2">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={handleClear}
-              className="flex items-center gap-2 text-sm text-slate-400 hover:text-red-400 transition"
-            >
-              <Trash2 size={16} />
-              Clear
-            </button>
-          </div>
-
-        </div>
-
-      ) : (
-
       <div>
 
         <label
@@ -439,8 +277,6 @@ function ScannerForm({
         </div>
 
       </div>
-
-      )}
 
       {/* Error message */}
 

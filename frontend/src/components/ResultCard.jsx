@@ -8,8 +8,7 @@ import {
   TriangleAlert,
   ListChecks,
   Info,
-  ScanSearch,
-  Image as ImageIcon
+  ScanSearch
 
 } from "lucide-react";
 
@@ -235,33 +234,6 @@ function ResultCard({ result }) {
 
           Traditional detection reported warning signs.
           Review the available evidence carefully.
-
-        </div>
-
-      )}
-
-
-      {/* Extracted screenshot OCR info */}
-
-      {result.ocr_extraction && (
-
-        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-3">
-
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <ImageIcon size={20} className="text-sky-400" />
-              <h3 className="text-base font-semibold text-white">
-                Extracted Text from Screenshot
-              </h3>
-            </div>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
-              OCR: {String(result.ocr_extraction.ocr_engine || "tesseract").toUpperCase()} ({result.ocr_extraction.image_width}×{result.ocr_extraction.image_height})
-            </span>
-          </div>
-
-          <p className="text-sm text-slate-300 bg-slate-900 border border-slate-800 rounded-xl p-3.5 whitespace-pre-wrap break-words">
-            {result.ocr_extraction.extracted_text}
-          </p>
 
         </div>
 

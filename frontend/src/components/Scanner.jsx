@@ -15,7 +15,6 @@ import BackendStatus from "./BackendStatus";
 
 import {
   detectScam,
-  detectScamFromImage,
   getApiError
 } from "../services/api";
 
@@ -44,12 +43,6 @@ const scannerDetails = {
     title: "Text Scanner",
     description:
       "Detect potential scams in general text messages."
-  },
-
-  image: {
-    title: "Screenshot OCR Scanner",
-    description:
-      "Upload a screenshot instead of copying text—OCR extracts the message and generates a full scam risk report."
   }
 
 };
@@ -125,16 +118,10 @@ function Scanner() {
 
     try {
 
-      const response = data.input_type === "image"
-        ? await detectScamFromImage(
-            data.file,
-            data.ocrMode,
-            controller.signal
-          )
-        : await detectScam(
-            data,
-            controller.signal
-          );
+      const response = await detectScam(
+        data,
+        controller.signal
+      );
 
       if (controllerRef.current !== controller) {
         return;

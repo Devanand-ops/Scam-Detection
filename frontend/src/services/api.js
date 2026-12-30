@@ -40,28 +40,6 @@ export async function detectScam(requestData, signal) {
 }
 
 
-export async function detectScamFromImage(file, inputType = "sms", signal) {
-
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("input_type", inputType);
-
-  const response = await api.post(
-    "/api/detect/image",
-    formData,
-    {
-      headers: {
-        "Content-Type": "multipart/form-data"
-      },
-      signal
-    }
-  );
-
-  return response.data;
-
-}
-
-
 export async function adminLogin(credentials) {
 
   const response = await api.post(
