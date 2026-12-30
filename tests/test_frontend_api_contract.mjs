@@ -31,7 +31,7 @@ const resultCardSource = fs.readFileSync(
 assert.match(resultCardSource, /RiskIndicator/);
 assert.match(resultCardSource, /Final Decision Explanation/);
 assert.match(resultCardSource, /RAGSources/);
-assert.match(resultCardSource, /QR Code Embedded URL Extracted/);
+assert.match(resultCardSource, /QR Code Data Extracted/);
 
 // Verify ScannerForm validates empty content, max length, and URL protocol
 const scannerFormSource = fs.readFileSync(

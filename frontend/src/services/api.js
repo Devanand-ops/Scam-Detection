@@ -40,10 +40,11 @@ export async function detectScam(requestData, signal) {
 }
 
 
-export async function detectScamFromQr(file, signal) {
+export async function detectScamFromQr(file, targetType = "auto", signal) {
 
   const formData = new FormData();
   formData.append("file", file);
+  formData.append("target_type", targetType || "auto");
 
   const response = await api.post(
     "/api/detect/qr",

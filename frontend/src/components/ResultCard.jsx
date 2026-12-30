@@ -241,27 +241,75 @@ function ResultCard({ result }) {
       )}
 
 
-      {/* QR code extracted URL */}
+      {/* QR code extracted payload */}
 
       {result.qr_extraction && (
 
         <div className="rounded-xl border border-sky-500/30
-                        bg-sky-500/10 p-5 space-y-2">
+                        bg-sky-500/10 p-5 space-y-3">
 
-          <div className="flex items-center gap-2 text-sky-300 font-semibold">
+          <div className="flex flex-wrap items-center justify-between gap-2">
 
-            <QrCode size={20} />
+            <div className="flex items-center gap-2 text-sky-300 font-semibold">
 
-            <span>QR Code Embedded URL Extracted</span>
+              <QrCode size={20} />
+
+              <span>QR Code Data Extracted</span>
+
+            </div>
+
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase
+                             bg-sky-500/20 border border-sky-400/40 text-sky-200">
+
+              Detected: {result.qr_extraction.detected_type || result.input_type}
+
+            </span>
 
           </div>
 
-          <p className="text-sm text-slate-200 break-all font-mono
+          {result.qr_extraction.detection_reason && (
+            <p className="text-xs text-slate-300">
+              {result.qr_extraction.detection_reason}
+            </p>
+          )}
+
+          {(result.qr_extraction.sender || result.qr_extraction.subject || result.qr_extraction.phone_number) && (
+            <div className="flex flex-wrap gap-3 text-xs text-slate-300">
+              {result.qr_extraction.sender && (
+                <span className="bg-slate-950/70 border border-slate-800 rounded-md px-2.5 py-1">
+                  Email / Sender: <strong className="text-white">{result.qr_extraction.sender}</strong>
+                </span>
+              )}
+              {result.qr_extraction.subject && (
+                <span className="bg-slate-950/70 border border-slate-800 rounded-md px-2.5 py-1">
+                  Subject: <strong className="text-white">{result.qr_extraction.subject}</strong>
+                </span>
+              )}
+              {result.qr_extraction.phone_number && (
+                <span className="bg-slate-950/70 border border-slate-800 rounded-md px-2.5 py-1">
+                  Number: <strong className="text-white">{result.qr_extraction.phone_number}</strong>
+                </span>
+              )}
+            </div>
+          )}
+
+          <p className="text-sm text-slate-200 break-words whitespace-pre-wrap font-mono
                         bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-2">
 
-            {result.qr_extraction.extracted_url}
+            {result.qr_extraction.extracted_content || result.qr_extraction.extracted_url || result.qr_extraction.raw_payload}
 
           </p>
+
+          {Array.isArray(result.qr_extraction.extracted_urls)
+            && result.qr_extraction.extracted_urls.length > 0
+            && result.qr_extraction.detected_type !== "url" && (
+            <div className="text-xs text-slate-300">
+              <span className="text-slate-400">Embedded URL(s) found: </span>
+              <span className="font-mono text-sky-300 break-all">
+                {result.qr_extraction.extracted_urls.join(", ")}
+              </span>
+            </div>
+          )}
 
           <p className="text-xs text-slate-400">
 

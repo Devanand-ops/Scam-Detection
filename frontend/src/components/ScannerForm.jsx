@@ -39,6 +39,7 @@ function ScannerForm({
   const [subject, setSubject] = useState("");
   const [qrFile, setQrFile] = useState(null);
   const [qrPreview, setQrPreview] = useState("");
+  const [qrTargetType, setQrTargetType] = useState("auto");
   const [error, setError] = useState("");
   const fileInputRef = useRef(null);
 
@@ -164,7 +165,8 @@ function ScannerForm({
     const requestData = activeTab === "qr"
       ? {
           input_type: "qr",
-          file: qrFile
+          file: qrFile,
+          target_type: qrTargetType
         }
       : {
           input_type: activeTab,
@@ -192,6 +194,7 @@ function ScannerForm({
     }
     setQrFile(null);
     setQrPreview("");
+    setQrTargetType("auto");
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -333,12 +336,41 @@ function ScannerForm({
                     Click to upload or drag & drop a QR code image
                   </p>
                   <p className="text-xs text-slate-400">
-                    PNG, JPG, JPEG, WEBP, GIF, or BMP (max 5 MB). Embedded URL will be scanned automatically.
+                    PNG, JPG, JPEG, WEBP, GIF, or BMP (max 5 MB). Supports URL, SMS, Email, and Plain Text QR codes.
                   </p>
                 </>
               )}
 
             </label>
+
+            <div className="mt-4">
+
+              <label
+                htmlFor="qr-target-type"
+                className="block text-sm text-slate-300 mb-2"
+              >
+                QR Content Detection Mode
+              </label>
+
+              <select
+                id="qr-target-type"
+                value={qrTargetType}
+                disabled={loading}
+                onChange={(e) => {
+                  setQrTargetType(e.target.value);
+                  setError("");
+                  onFormChange?.();
+                }}
+                className={inputClass}
+              >
+                <option value="auto">Auto-detect (URL, SMS, Email, or Text)</option>
+                <option value="url">Force URL Scanner</option>
+                <option value="sms">Force SMS Scanner</option>
+                <option value="email">Force Email Scanner</option>
+                <option value="text">Force Plain Text Scanner</option>
+              </select>
+
+            </div>
 
           </div>
 

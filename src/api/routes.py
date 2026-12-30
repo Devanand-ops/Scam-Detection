@@ -45,7 +45,7 @@ from src.core.rate_limiter import (
 )
 from src.qr_detection.qr_extractor import (
     MAX_QR_IMAGE_BYTES,
-    extract_url_from_qr_image
+    extract_content_from_qr_image
 )
 
 
@@ -134,17 +134,22 @@ def detect(
 
 @router.post("/detect/qr")
 @limiter.limit(DETECTION_RATE_LIMIT)
-async def detect_qr_url(
+async def detect_qr_content(
     request: Request,
-    file: UploadFile = File(...)
+    file: UploadFile = File(...),
+    target_type: str = Form("auto")
 ):
     try:
         file_bytes = await file.read(MAX_QR_IMAGE_BYTES + 1)
-        qr_info = extract_url_from_qr_image(
+        qr_info = extract_content_from_qr_image(
             file_bytes=file_bytes,
-            filename=file.filename or "qr-image.png"
+            filename=file.filename or "qr-image.png",
+            target_type=target_type
         )
-        extracted_url = validate_url(qr_info["extracted_url"])
+        detected_type = qr_info["detected_type"]
+        extracted_content = validate_content(qr_info["extracted_content"])
+        if detected_type == "url":
+            extracted_content = validate_url(extracted_content)
     except ValueError as error:
         raise HTTPException(
             status_code=400,
@@ -158,22 +163,24 @@ async def detect_qr_url(
 
         started = time.perf_counter()
         result = detect_hybrid_scam(
-            input_type="url",
-            content=extracted_url
+            input_type=detected_type,
+            content=extracted_content,
+            sender=qr_info.get("sender"),
+            subject=qr_info.get("subject")
         )
         elapsed_ms = (time.perf_counter() - started) * 1000.0
         result["qr_extraction"] = qr_info
-        record_scan_event("qr", result, elapsed_ms)
+        record_scan_event(f"qr:{detected_type}", result, elapsed_ms)
 
         return result
     except Exception as error:
         logger.error(
-            "QR URL detection failed: %s",
+            "QR scam detection failed: %s",
             type(error).__name__
         )
         raise HTTPException(
             status_code=500,
-            detail="QR URL scam detection failed. Please try again."
+            detail="QR scam detection failed. Please try again."
         )
 
 

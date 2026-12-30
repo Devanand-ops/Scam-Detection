@@ -47,9 +47,9 @@ const scannerDetails = {
   },
 
   qr: {
-    title: "QR Code URL Scanner",
+    title: "QR Code Scam Scanner",
     description:
-      "Upload a QR code image to extract its embedded URL and scan it for phishing or fraud."
+      "Upload a QR code image containing a URL, SMS, email, or plain text to extract its data and generate a scam report."
   }
 
 };
@@ -128,6 +128,7 @@ function Scanner() {
       const response = data?.input_type === "qr"
         ? await detectScamFromQr(
             data.file,
+            data.target_type || "auto",
             controller.signal
           )
         : await detectScam(
