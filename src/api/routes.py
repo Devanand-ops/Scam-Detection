@@ -13,6 +13,7 @@ from fastapi import (
     Request,
     UploadFile
 )
+from fastapi.concurrency import run_in_threadpool
 
 from src.api.schemas import (
     AdminLoginRequest,
@@ -141,7 +142,8 @@ async def detect_qr_content(
 ):
     try:
         file_bytes = await file.read(MAX_QR_IMAGE_BYTES + 1)
-        qr_info = extract_content_from_qr_image(
+        qr_info = await run_in_threadpool(
+            extract_content_from_qr_image,
             file_bytes=file_bytes,
             filename=file.filename or "qr-image.png",
             target_type=target_type
@@ -162,7 +164,8 @@ async def detect_qr_content(
         )
 
         started = time.perf_counter()
-        result = detect_hybrid_scam(
+        result = await run_in_threadpool(
+            detect_hybrid_scam,
             input_type=detected_type,
             content=extracted_content,
             sender=qr_info.get("sender"),
@@ -269,8 +272,13 @@ async def admin_upload_and_train_dataset(
 
     try:
         file_bytes = await file.read()
-        parsed_df = parse_uploaded_dataset(file_bytes, filename=file.filename or "dataset.csv")
-        metadata = train_and_save_model(
+        parsed_df = await run_in_threadpool(
+            parse_uploaded_dataset,
+            file_bytes,
+            filename=file.filename or "dataset.csv"
+        )
+        metadata = await run_in_threadpool(
+            train_and_save_model,
             parsed_df,
             mode=mode,
             source_filename=file.filename or "dataset.csv"

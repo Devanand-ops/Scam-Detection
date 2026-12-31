@@ -1,5 +1,4 @@
-
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 
 import {
   Wifi,
@@ -15,70 +14,66 @@ import {
 function BackendStatus() {
 
   const [status, setStatus] = useState("checking");
+  const timerRef = useRef(null);
+  const activeControllerRef = useRef(null);
+  const mountedRef = useRef(true);
+  const checkRef = useRef(null);
 
-  useEffect(() => {
-
-    let mounted = true;
-
-    let timer;
+  const runHealthCheck = useCallback(async () => {
+    clearTimeout(timerRef.current);
+    activeControllerRef.current?.abort();
 
     const controller = new AbortController();
+    activeControllerRef.current = controller;
 
-
-    async function checkConnection() {
-
-      try {
-
-        const response = await checkBackendHealth(
-          controller.signal
-        );
-
-        if (mounted) {
-
-          setStatus(
-            response.status === "healthy"
-              ? "online"
-              : "offline"
-          );
-
-        }
-
-      } catch {
-
-        if (mounted) {
-          setStatus("offline");
-        }
-
-      } finally {
-
-        if (mounted) {
-
-          timer = setTimeout(
-            checkConnection,
-            30000
-          );
-
-        }
-
+    let nextStatus = "offline";
+    try {
+      const response = await checkBackendHealth(controller.signal);
+      if (mountedRef.current && activeControllerRef.current === controller) {
+        nextStatus = response?.status === "healthy" ? "online" : "offline";
+        setStatus(nextStatus);
       }
-
+    } catch {
+      if (mountedRef.current && activeControllerRef.current === controller && !controller.signal.aborted) {
+        nextStatus = "offline";
+        setStatus("offline");
+      }
+    } finally {
+      if (mountedRef.current && activeControllerRef.current === controller) {
+        const retryDelay = nextStatus === "online" ? 30000 : 3000;
+        timerRef.current = setTimeout(() => {
+          void checkRef.current?.();
+        }, retryDelay);
+      }
     }
+  }, []);
 
+  useEffect(() => {
+    mountedRef.current = true;
+    checkRef.current = runHealthCheck;
+    timerRef.current = setTimeout(() => {
+      void runHealthCheck();
+    }, 0);
 
-    checkConnection();
-
+    const handleFocusOrOnline = () => {
+      void runHealthCheck();
+    };
+    window.addEventListener("focus", handleFocusOrOnline);
+    window.addEventListener("online", handleFocusOrOnline);
 
     return () => {
-
-      mounted = false;
-
-      clearTimeout(timer);
-
-      controller.abort();
-
+      mountedRef.current = false;
+      clearTimeout(timerRef.current);
+      activeControllerRef.current?.abort();
+      window.removeEventListener("focus", handleFocusOrOnline);
+      window.removeEventListener("online", handleFocusOrOnline);
     };
+  }, [runHealthCheck]);
 
-  }, []);
+  function handleRetryClick() {
+    setStatus("checking");
+    void runHealthCheck();
+  }
 
 
   const styles = {
@@ -98,7 +93,7 @@ function BackendStatus() {
     },
 
     offline: {
-      text: "Backend Offline",
+      text: "Backend Offline (Retrying...)",
       color: "text-red-400",
       background: "bg-red-500/10",
       icon: WifiOff
@@ -114,11 +109,15 @@ function BackendStatus() {
 
   return (
 
-    <div
+    <button
+      type="button"
+      onClick={handleRetryClick}
+      title="Click to re-check backend connection"
       role="status"
       className={`inline-flex items-center
                   gap-2 px-4 py-2
                   rounded-full text-sm
+                  transition hover:opacity-90
                   ${current.color}
                   ${current.background}`}
     >
@@ -134,7 +133,7 @@ function BackendStatus() {
 
       {current.text}
 
-    </div>
+    </button>
 
   );
 

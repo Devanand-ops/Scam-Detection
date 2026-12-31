@@ -18,7 +18,7 @@ const api = axios.create({
 export async function checkBackendHealth(signal) {
 
   const response = await api.get("/health", {
-    timeout: 5000,
+    timeout: 8000,
     signal
   });
 
